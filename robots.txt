@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /sini-aval-tov/admin.html
+Sitemap: https://orperias-coder.github.io/sini-aval-tov/sitemap.xml

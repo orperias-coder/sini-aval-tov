@@ -4,15 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#221E19">
-<link rel="icon" type="image/png" href="mark.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="canonical" href="https://orperias-coder.github.io/sini-aval-tov/">
 <title>סיני אבל טוב — כלים שעברו בשטח</title>
-<meta name="description" content="כלי-עבודה מעלי-אקספרס שאור, קבלן גגות, בודק בעצמו בשטח לפני שהם נכנסים לרשימה. רק מה שעובד — עם ציונים, השוואת-מחיר לחנות בארץ, וחוות-דעת אמיתית.">
+<meta name="description" content="כלי-עבודה מעלי-אקספרס ומאמזון שאור, קבלן גגות, בודק בעצמו בשטח. כל כלי מסומן: נבדק, או בבדיקה עכשיו — עם השוואת-מחיר לחנות בארץ וחוות-דעת אמיתית.">
 <!-- שיתוף חברתי (OG/Twitter) — כרטיס-התצוגה של כל לינק שמשותף בוואטסאפ/פייסבוק -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="סיני אבל טוב">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="סיני אבל טוב — כלים שעברו בשטח">
-<meta property="og:description" content="קבלן גגות בודק כלים מעלי-אקספרס בשטח. רק מה שעובד נכנס לרשימה — עם ציונים, השוואת-מחיר וחוות-דעת אמיתית.">
+<meta property="og:description" content="קבלן גגות בודק כלים מעלי-אקספרס ומאמזון בעבודה בשטח — עם ציונים, השוואת-מחיר וחוות-דעת אמיתית.">
 <meta property="og:url" content="https://orperias-coder.github.io/sini-aval-tov/">
 <meta property="og:image" content="https://orperias-coder.github.io/sini-aval-tov/share.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +22,7 @@
 <meta property="og:image:alt" content="סיני אבל טוב — כלים שעברו בשטח">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="סיני אבל טוב — כלים שעברו בשטח">
-<meta name="twitter:description" content="קבלן גגות בודק כלים מעלי-אקספרס בשטח. רק מה שעובד נכנס לרשימה.">
+<meta name="twitter:description" content="קבלן גגות בודק כלים מעלי-אקספרס ומאמזון בעבודה בשטח.">
 <meta name="twitter:image" content="https://orperias-coder.github.io/sini-aval-tov/share.png">
 <link rel="preconnect" href="https://acsynyyhwkqafxvkxhfa.supabase.co" crossorigin>
 <style>
@@ -40,13 +42,15 @@
   /* ===== header כהה ===== */
   .top{background:var(--coal);color:#fff;padding:14px 16px 12px;display:flex;align-items:center;gap:11px;
     background-image:repeating-linear-gradient(-45deg,transparent 0 14px,rgba(242,179,44,.05) 14px 16px)}
-  .stamp{width:50px;height:50px;border:none;border-radius:11px;background:url(mark.png) center/cover no-repeat;font-size:0;color:transparent;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .stamp{width:50px;height:50px;border:none;border-radius:11px;background:url(icons/mark-128.jpg) center/cover no-repeat;font-size:0;color:transparent;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.4)}
   .top .brand{font-weight:900;font-size:18px;letter-spacing:.01em}
   .top .brand em{font-style:normal;color:var(--hazard)}
   .top .tag{font-size:11.5px;color:#b7ab99;display:block;margin-top:-1px;font-weight:600}
-  .top .back{margin-inline-start:auto;font-size:12px;font-weight:800;color:#cfc4b2;background:none;border:none;padding:6px}
+  .top .back{margin-inline-start:auto;font-size:12px;font-weight:800;color:#cfc4b2;background:none;border:none;padding:6px 8px;min-height:44px}
 
   /* ===== home ===== */
+  .promise .adline{display:block;margin-top:6px;color:#b7ab99;font-size:12px;font-weight:600}
+  .promise .adline a{text-decoration:underline;color:#e9dfce}
   .promise{background:var(--coal);color:#e9dfce;font-size:12px;font-weight:600;text-align:center;padding:0 16px 14px;
     background-image:repeating-linear-gradient(-45deg,transparent 0 14px,rgba(242,179,44,.05) 14px 16px)}
   .search{margin:14px}
@@ -72,7 +76,7 @@
   .emptybox{grid-column:1 / -1;color:var(--muted);font-size:14px;text-align:center;padding:30px 12px;line-height:1.7}
   /* מצב-אפס עשיר כשאין עדיין מוצרים ב-DB */
   .zero{grid-column:1 / -1;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:22px 18px;text-align:center}
-  .zero .seal{width:56px;height:56px;border-radius:12px;background:url(mark.png) center/cover no-repeat;margin:0 auto 12px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  .zero .seal{width:56px;height:56px;border-radius:12px;background:url(icons/mark-128.jpg) center/cover no-repeat;margin:0 auto 12px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
   .zero h4{margin:0 0 6px;font-size:16px;font-weight:900}
   .zero p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.65}
   /* שלד-טעינה */
@@ -90,13 +94,18 @@
   .errbox{grid-column:1 / -1;text-align:center;padding:34px 16px;color:var(--muted)}
   .errbox b{display:block;color:var(--ink);font-size:15px;font-weight:800;margin-bottom:6px}
   .errbox button{margin-top:12px;border:1px solid var(--line);background:#fff;color:var(--seal);
-    border-radius:11px;padding:9px 20px;font-weight:800;font-size:14px;font-family:inherit}
+    border-radius:11px;padding:11px 22px;min-height:44px;font-weight:800;font-size:14px;font-family:inherit}
   /* איך אני בודק — שכבת-אמון בבית */
   .howbox{margin:26px 14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:14px 16px}
   .howbox b{display:block;font-size:14px;font-weight:900;margin-bottom:8px}
   .howbox .steps{display:grid;gap:7px}
   .howbox .steps div{font-size:13px;color:var(--ink);padding-inline-start:22px;position:relative}
   .howbox .steps div::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--jade);font-weight:900}
+  .notice{margin:14px 14px 0;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--hazard);border-radius:12px;padding:11px 14px;font-size:14px;font-weight:700}
+  .foot a{text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+  .foot nav{margin-bottom:6px}
+  .foot .tm{margin-top:6px;font-size:11.5px}
+  .share{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:14px;border:1.5px solid var(--jade);color:var(--jade);background:#fff;border-radius:14px;font-weight:800;font-size:15px}
   .foot{margin-top:26px;padding:16px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.7;border-top:1px solid var(--line)}
 
   /* ===== hero מוצר (S17) ===== */
@@ -121,6 +130,7 @@
   .buy{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);margin:-12px 14px 0;position:relative;padding:14px 16px}
   .buy .row1{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
   .buy .now{font-size:32px;font-weight:900;color:var(--seal);font-variant-numeric:tabular-nums}
+  .buy .nowtxt{font-size:18px;font-weight:900;color:var(--ink)}
   .buy .was{color:var(--muted);font-size:13px}
   .buy .was b{text-decoration:line-through;font-weight:700}
   .buy .savechip{background:var(--hazard);color:var(--coal);font-weight:900;font-size:11.5px;padding:3px 10px;border-radius:7px;margin-inline-start:auto}
@@ -203,7 +213,7 @@
       <div class="stamp">סיני<br>אבל<br>טוב</div>
       <div><span class="brand">סיני <em>אבל טוב</em></span><span class="tag">כלים שעברו אצלי בשטח. בלי הימורים.</span></div>
     </div>
-    <div class="promise">מזמין, בודק במו-ידיי, ונותן חותמת. רק מה שעובד — נכנס לרשימה.</div>
+    <div class="promise">מזמין, בודק במו-ידיי, ונותן חותמת רק למה שעובד.</div>
     <div class="search"><input type="search" placeholder="חפש כלי..." aria-hidden="true" tabindex="-1"></div>
     <h2 class="sec">נוספו לאחרונה</h2>
     <div class="grid">
@@ -217,8 +227,16 @@
 
 <script src="config.js"></script>
 <script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const sb = createClient(SINI_CONFIG.url, SINI_CONFIG.anonKey);
+// בלי ספרייה חיצונית: קריאה ישירה ל-REST של Supabase (פחות ~240KB, ואין תלות ב-CDN חיצוני).
+const API = SINI_CONFIG.url, KEY = SINI_CONFIG.anonKey;
+async function api(path, opts = {}, ms = 8000){
+  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), ms);
+  try {
+    const r = await fetch(`${API}/rest/v1/${path}`, { ...opts, signal: ctl.signal, headers: { apikey: KEY, ...(opts.headers || {}) } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.status === 204 ? null : r.json();
+  } finally { clearTimeout(timer); }
+}
 const el = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const CATEGORIES = ['כלים חשמליים','כלי-יד','מדידה ולייזר','אחסון וסדר','בטיחות'];
@@ -226,13 +244,16 @@ const HEB_MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','
 const fmtMonth = d => { if (!d) return ''; const dt = new Date(d); return isNaN(dt) ? '' : `${HEB_MONTHS[dt.getMonth()]} ${dt.getFullYear()}`; };
 const isAmazon = p => String(p.marketplace || '').startsWith('amazon');
 // המשפט שתוכנית-השותפים של אמזון מחייבת בכל אתר עם קישורים שלה — הנוסח באנגלית הוא המחייב.
-const AMZ_LINE = '<span class="amz">As an Amazon Associate I earn from qualifying purchases.</span>כשותף של אמזון אני מרוויח מרכישות מזכות.';
+const AMZ_LINE = '<span class="amz">As an Amazon Associate I earn from qualifying purchases.</span><span class="amz">Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</span>כשותף של אמזון אני מרוויח מרכישות מזכות.';
 const fmtDay = d => { const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[3]}.${+m[2]}.${m[1]}` : ''; };
-const mediaUrl = path => sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+const mediaUrl = path => `${API}/storage/v1/object/public/media/${encodeURI(path)}`;
+// רק כתובות אינטרנט רגילות נכנסות לדף (חוסם javascript: ו-data: בתמונות ובקישורי-קנייה)
+const safeUrl = u => /^https?:\/\//i.test(String(u || '')) ? String(u) : null;
+const extImages = p => (p.external_images || []).map(safeUrl).filter(Boolean);
 function cardImg(p){
   const mi = (p.my_media || []).find(m => m.type === 'image');
   if (mi) return mediaUrl(mi.path);
-  return (p.external_images || [])[0] || null;
+  return extImages(p)[0] || null;
 }
 const brandHeader = back => `
   <div class="top">
@@ -247,10 +268,17 @@ let clickSrc = 'site';   // מקור-התנועה (?src=) — נשמר ונשל�
 async function load(){
   // הטבלה משותפת לשני האתרים (פיבוט 18.7.2026). הסינון לעלי-אקספרס בלבד מעולם לא עלה לאוויר,
   // וב-6.10.2026 אור פרסם כאן גם מוצרי-אמזון — לכן מוצג כל מה שמפורסם, עד שיוחלט אחרת.
-  const { data, error } = await sb.from('products').select('*').eq('status', 'published')
-    .order('published_at', { ascending: false });
-  if (error) { loadError = true; renderError(); return; }
-  loadError = false; PRODUCTS = data || []; route();
+  try {
+    PRODUCTS = await api('products?select=*&status=eq.published&order=published_at.desc') || [];
+  } catch (e) {
+    // המסד לא עונה (נפל/הושהה) — מציגים את העותק הסטטי שנוצר בפרסום האחרון (build-static.mjs)
+    try {
+      const r = await fetch('products.json', { cache: 'no-cache' });
+      if (!r.ok) throw new Error();
+      PRODUCTS = (await r.json()).products || [];
+    } catch { loadError = true; renderError(); return; }
+  }
+  loadError = false; route();
 }
 // hash בפורמט  p/<id>?src=wa  — מפריד מזהה מפרמטרים
 function parseHash(){
@@ -260,10 +288,12 @@ function parseHash(){
 }
 function route(){
   if (loadError) return renderError();
-  const { id, src } = parseHash();
+  const { id, src: hashSrc } = parseHash();
+  // מקור-תנועה גם מכתובת רגילה: לינק בביו של טיקטוק = .../?src=tiktok
+  const src = hashSrc || new URLSearchParams(location.search).get('src');
   if (src) clickSrc = src.replace(/[^a-z0-9_-]/gi, '').slice(0, 24) || 'site';
   const p = id && PRODUCTS.find(x => x.id === id);
-  p ? renderProduct(p) : renderHome();
+  p ? renderProduct(p) : renderHome(!!id);
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
@@ -282,14 +312,15 @@ function renderError(){
 
 // ===== מסך-הבית =====
 let homeSearch = '', homeCat = 'all';
-function renderHome(){
+function renderHome(missing){
   const cats = ['all', ...CATEGORIES];
   el('app').innerHTML = `
     <main class="phone">
       ${brandHeader(false)}
-      <div class="promise">מזמין, בודק במו-ידיי, ונותן חותמת. רק מה שעובד — נכנס לרשימה.</div>
+      <div class="promise">מזמין, בודק במו-ידיי, ונותן חותמת רק למה שעובד.<small class="adline">גילוי נאות: קישורי-שותפים — אני מקבל עמלה קטנה, בלי תוספת מחיר לכם. <a href="disclosure.html">פרטים</a></small></div>
       <div class="search"><input id="q" type="search" aria-label="חיפוש כלי" placeholder="חפש כלי..." value="${esc(homeSearch)}"></div>
       <div class="catbar" id="catbar">${cats.map(c => `<button type="button" class="cchip${homeCat === c ? ' on' : ''}" data-c="${esc(c)}">${c === 'all' ? 'הכל' : esc(c)}</button>`).join('')}</div>
+      ${missing ? '<div class="notice" role="status">הכלי שחיפשת כבר לא ברשימה. הנה כל מה שכן.</div>' : ''}
       <h2 class="sec">נוספו לאחרונה</h2>
       <div class="grid" id="home-grid"></div>
       <div class="howbox">
@@ -298,10 +329,10 @@ function renderHome(){
           <div>מזמין את הכלי בכסף שלי — לא דוגמית מהיצרן.</div>
           <div>מפעיל אותו בעבודת-אמת בשטח, לא בסרטון-סטודיו.</div>
           <div>נותן ציונים וחוות-דעת כנה — וגם מה שפחות טוב.</div>
-          <div>רק מה שעובד אצלי מקבל חותמת ונכנס לרשימה.</div>
+          <div>רק מה שעובד אצלי מקבל חותמת "נבדק". מה שעוד בבדיקה — מסומן ככה בבירור.</div>
         </div>
       </div>
-      <div class="foot">הקישורים באתר הם קישורי-שותפים · סיני אבל טוב · הבדיקות של אור${AMZ_LINE}</div>
+      <footer class="foot"><nav aria-label="מידע על האתר"><a href="disclosure.html">גילוי נאות</a> · <a href="privacy.html">פרטיות</a> · <a href="accessibility.html">נגישות</a></nav>הקישורים באתר הם קישורי-שותפים · סיני אבל טוב · הבדיקות של אור${AMZ_LINE}<div class="tm">שמות המותגים הם סימני-מסחר של בעליהם, ומוזכרים רק לתיאור המוצר.</div></footer>
     </main>`;
   el('q').addEventListener('input', e => { homeSearch = e.target.value; renderGrid(); });
   el('catbar').querySelectorAll('.cchip').forEach(b => b.addEventListener('click', () => {
@@ -330,11 +361,11 @@ function renderGrid(){
     const img = cardImg(p);
     const tag = p.tier === 'tested' ? '<span class="tg">נבדק ✓</span>' : '<span class="tg c">בבדיקה עכשיו</span>';
     return `<a class="rc" href="#p/${esc(p.id)}">
-      <div class="im">${tag}${img ? `<img src="${esc(img)}" alt="${esc(p.title)}" referrerpolicy="no-referrer">` : 'אין תמונה'}</div>
+      <div class="im">${tag}${img ? `<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : 'אין תמונה'}</div>
       <div class="b">
         <div class="t">${esc(p.title)}</div>
         ${p.punchline ? `<div class="pun">${esc(p.punchline)}</div>` : ''}
-        ${p.price_approx ? `<div class="p">₪${Math.round(p.price_approx)}</div>` : ''}
+        ${p.price_approx && !isAmazon(p) ? `<div class="p" dir="ltr">₪${Math.round(p.price_approx)}</div>` : ''}
       </div>
     </a>`;
   }).join('');
@@ -344,9 +375,12 @@ function renderGrid(){
 function galleryItems(p){
   const items = [];
   (p.my_media || []).forEach(m => items.push({ type: m.type, src: mediaUrl(m.path), mine: true }));
-  (p.external_images || []).forEach(u => items.push({ type: 'image', src: u, mine: false }));
+  extImages(p).forEach(u => items.push({ type: 'image', src: u, mine: false }));
   return items;
 }
+// הקישור לשיתוף מוביל לדף הסטטי של המוצר (p/<id>/) — שם יש כותרת ותמונה לתצוגה המקדימה בוואטסאפ
+const siteBase = () => new URL('.', location.href.split('#')[0]).href;
+const waShare = p => `https://wa.me/?text=${encodeURIComponent(`${p.title}\n${siteBase()}p/${p.id}/?src=wa`)}`;
 function ctaText(p){
   if (p.cta_text && p.cta_text.trim()) return p.cta_text.trim();
   return isAmazon(p) ? 'קח את זה באמזון ←' : 'קח את זה באלי-אקספרס ←';
@@ -367,9 +401,14 @@ function renderProduct(p){
       if (n >= 20) saveChip = `<span class="savechip">חוסך ~${n}%</span>`;
     }
   }
-  const buyCard = p.price_approx ? `
+  // מוצרי-אמזון: לפי תנאי Amazon Associates מותר להציג מחיר רק מה-API שלהם — לכן בלי מספר, רק ההשוואה לחנות בארץ
+  const buyCard = isAmazon(p) ? `
     <div class="buy">
-      <div class="row1"><span class="now">₪${Math.round(p.price_approx)}</span>${wasLine}${saveChip}</div>
+      <div class="row1"><span class="nowtxt">המחיר המעודכן — באמזון</span>${wasLine}</div>
+      <div class="sub">המחיר, המשלוח לישראל והמסים מוצגים בקופת אמזון</div>
+    </div>` : p.price_approx ? `
+    <div class="buy">
+      <div class="row1"><span class="now" dir="ltr">₪${Math.round(p.price_approx)}</span>${wasLine}${saveChip}</div>
       <div class="sub">מחיר משוער ב${marketName}${fmtDay(p.price_checked_at) ? ' · נבדק ב-' + fmtDay(p.price_checked_at) : ''} · המחיר הסופי והמשלוח באתר המקור · ייתכן מע"מ ביבוא</div>
     </div>` : '';
 
@@ -379,7 +418,7 @@ function renderProduct(p){
     <div class="test">
       <div class="t"><span class="mk">✓</span>מבחן השטח של אור</div>
       ${(p.test_note || p.test_date) ? `<div class="subt">${[p.test_date ? 'נבדק · ' + esc(fmtMonth(p.test_date)) : '', esc(p.test_note || '')].filter(Boolean).join(' · ')}</div>` : ''}
-      ${validScores.map(s => `<div class="bar"><span>${esc(s.label)}</span><span class="tr"><span class="fl" style="width:${Math.max(0, Math.min(100, s.value * 10))}%"></span></span><span class="num">${s.value}</span></div>`).join('')}
+      ${validScores.map(s => `<div class="bar"><span>${esc(s.label)}</span><span class="tr"><span class="fl" style="width:${Math.max(0, Math.min(100, Number(s.value) * 10 || 0))}%"></span></span><span class="num">${esc(s.value)}</span></div>`).join('')}
       ${p.verdict ? `<div class="verdictline">"${esc(p.verdict)}"</div>` : ''}
       <div class="who"><span class="face"></span>אור · קבלן גגות · בודק כל כלי לפני שהוא נכנס לרשימה</div>
     </div>` : '';
@@ -399,7 +438,7 @@ function renderProduct(p){
     <div class="rel">${related.map(r => {
       const img = cardImg(r);
       const tag = r.tier === 'tested' ? '<span class="tg">נבדק ✓</span>' : '<span class="tg c">בבדיקה עכשיו</span>';
-      return `<a class="rc" href="#p/${esc(r.id)}"><div class="im">${tag}${img ? `<img src="${esc(img)}" alt="${esc(r.title)}" referrerpolicy="no-referrer">` : 'אין תמונה'}</div><div class="b"><div class="t">${esc(r.title)}</div>${r.price_approx ? `<div class="p">₪${Math.round(r.price_approx)}</div>` : ''}</div></a>`;
+      return `<a class="rc" href="#p/${esc(r.id)}"><div class="im">${tag}${img ? `<img src="${esc(img)}" alt="${esc(r.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : 'אין תמונה'}</div><div class="b"><div class="t">${esc(r.title)}</div>${r.price_approx && !isAmazon(r) ? `<div class="p" dir="ltr">₪${Math.round(r.price_approx)}</div>` : ''}</div></a>`;
     }).join('')}</div>` : '';
 
   const thumbs = items.length > 1 ? `<div class="thumbs" id="thumbs">${items.map((it, i) => `<button type="button" class="th${it.type === 'video' ? ' vid' : ''}${i === 0 ? ' on' : ''}" data-i="${i}" aria-label="תמונה ${i + 1}">${it.type === 'image' ? `<img src="${esc(it.src)}" alt="" referrerpolicy="no-referrer">` : ''}</button>`).join('')}</div>` : '';
@@ -426,11 +465,13 @@ function renderProduct(p){
           ${testCard}
           ${candBox}
           ${prosCons}
+          <a class="share" id="share-wa" href="${esc(waShare(p))}" target="_blank" rel="noopener">שלח לחבר בוואטסאפ</a>
           ${ctaHtml}
         </div>
       </div>
       ${relBlock}
       <div class="disc">גילוי נאות: הקישורים באתר הם קישורי-שותפים — אם קונים דרכם, אני מקבל עמלה קטנה. זה לא עולה לכם שקל, וזה מה שמחזיק את האתר. אני ממליץ רק על מה שבדקתי בעצמי או שנראה לי שווה בדיקה.${AMZ_LINE}</div>
+      <footer class="foot"><nav aria-label="מידע על האתר"><a href="disclosure.html">גילוי נאות</a> · <a href="privacy.html">פרטיות</a> · <a href="accessibility.html">נגישות</a></nav></footer>
     </main>`;
 
   el('go-home').addEventListener('click', () => { location.hash = ''; });
@@ -446,17 +487,18 @@ function setHero(items, idx){
   if (!items.length) { main.innerHTML = `<div class="pht">הצילומים של אור יופיעו כאן</div>`; credit.style.display = 'none'; return; }
   const it = items[idx];
   main.innerHTML = it.type === 'video'
-    ? `<video src="${esc(it.src)}" controls playsinline></video>`
+    ? `<video src="${esc(it.src)}" controls playsinline preload="metadata"></video>`
     : `<img src="${esc(it.src)}" alt="${esc(current ? current.title : '')}" referrerpolicy="no-referrer">`;
   credit.style.display = (it.mine && it.type === 'image') ? '' : 'none';
 }
 function wireCta(p){
   // חשוב: מחובר בתוך renderProduct — הכפתור נוצר מחדש בכל רנדור של דף-מוצר.
   el('cta-btn').addEventListener('click', () => {
-    // ב-supabase-js הבנאי עצל — חייבים .then() כדי שהבקשה תצא בפועל.
-    // .then() (ולא await) מפעיל את השליחה בלי לעכב את פתיחת הקישור.
-    sb.rpc('register_click', { pid: p.id, src: clickSrc }).then(() => {}, () => {});
-    window.open(p.affiliate_url, '_blank', 'noopener');
+    const url = safeUrl(p.affiliate_url); if (!url) return;
+    // בלי await — הספירה לא מעכבת את פתיחת הקישור; keepalive שולח גם אם הדף מתחלף
+    api('rpc/register_click', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pid: p.id, src: clickSrc }) }).catch(() => {});
+    window.open(url, '_blank', 'noopener');
   });
 }
 
