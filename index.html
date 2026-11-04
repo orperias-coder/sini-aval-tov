@@ -7,21 +7,21 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="canonical" href="https://orperias-coder.github.io/sini-aval-tov/">
-<title>סיני אבל טוב — כלים שעברו בשטח</title>
-<meta name="description" content="כלי-עבודה מעלי-אקספרס ומאמזון שאור, קבלן גגות, בודק בעצמו בשטח. כל כלי מסומן: נבדק, או בבדיקה עכשיו — עם השוואת-מחיר לחנות בארץ וחוות-דעת אמיתית.">
+<title>סיני אבל טוב — כלים שנבדקים בשטח</title>
+<meta name="description" content="כלי-עבודה מעלי-אקספרס ומאמזון שאור, קבלן גגות, בודק בעצמו בשטח. כל כלי מסומן: נבדק, או בבדיקה עכשיו — חוות-דעת כנה, גם מה שפחות טוב.">
 <!-- שיתוף חברתי (OG/Twitter) — כרטיס-התצוגה של כל לינק שמשותף בוואטסאפ/פייסבוק -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="סיני אבל טוב">
 <meta property="og:locale" content="he_IL">
-<meta property="og:title" content="סיני אבל טוב — כלים שעברו בשטח">
-<meta property="og:description" content="קבלן גגות בודק כלים מעלי-אקספרס ומאמזון בעבודה בשטח — עם ציונים, השוואת-מחיר וחוות-דעת אמיתית.">
+<meta property="og:title" content="סיני אבל טוב — כלים שנבדקים בשטח">
+<meta property="og:description" content="קבלן גגות בודק כלים מעלי-אקספרס ומאמזון בעבודה בשטח — חוות-דעת כנה, גם מה שפחות טוב.">
 <meta property="og:url" content="https://orperias-coder.github.io/sini-aval-tov/">
 <meta property="og:image" content="https://orperias-coder.github.io/sini-aval-tov/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="סיני אבל טוב — כלים שעברו בשטח">
+<meta property="og:image:alt" content="סיני אבל טוב — כלים שנבדקים בשטח">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="סיני אבל טוב — כלים שעברו בשטח">
+<meta name="twitter:title" content="סיני אבל טוב — כלים שנבדקים בשטח">
 <meta name="twitter:description" content="קבלן גגות בודק כלים מעלי-אקספרס ומאמזון בעבודה בשטח.">
 <meta name="twitter:image" content="https://orperias-coder.github.io/sini-aval-tov/share.png">
 <link rel="preconnect" href="https://acsynyyhwkqafxvkxhfa.supabase.co" crossorigin>
@@ -29,27 +29,33 @@
   :root{
     --coal:#221E19; --coal2:#2E2822; --paper:#F5F1E8; --card:#fff; --ink:#26211C;
     --muted:#746656; --line:#E6DCCA;
-    --seal:#C22F20; --seal-d:#9C2417; --hazard:#F2B32C; --jade:#2F7D5D; --jade-wash:#E9F3EE;
+    --seal:#C22F20; --seal-d:#9C2417; --hazard:#F2B32C; --orange:#E07B12; --green:#1F9D55; --jade:#2F7D5D; --jade-wash:#E9F3EE;
     --sh:0 1px 3px rgba(38,33,28,.1),0 1px 2px rgba(38,33,28,.06);
   }
   *{box-sizing:border-box} html,body{margin:0;overflow-x:clip}
   body{background:var(--paper);color:var(--ink);direction:rtl;font-family:'Heebo','Assistant',-apple-system,system-ui,'Arial Hebrew',sans-serif;font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
   input,button{font-family:inherit}
-  .phone{max-width:440px;margin:0 auto;padding-bottom:110px}
+  .phone{max-width:440px;margin:0 auto;padding-bottom:calc(var(--ctah, 110px) + env(safe-area-inset-bottom))}
   .pad{padding:0 14px}
   a{color:inherit;text-decoration:none}
 
   /* ===== header כהה ===== */
   .top{background:var(--coal);color:#fff;padding:14px 16px 12px;display:flex;align-items:center;gap:11px;
     background-image:repeating-linear-gradient(-45deg,transparent 0 14px,rgba(242,179,44,.05) 14px 16px)}
-  .stamp{width:50px;height:50px;border:none;border-radius:11px;background:url(icons/mark-128.jpg) center/cover no-repeat;font-size:0;color:transparent;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .stamp{width:52px;height:52px;border:none;border-radius:11px;background:url(icons/mark-128.jpg) center/cover no-repeat;font-size:0;color:transparent;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.4)}
   .top .brand{font-weight:900;font-size:18px;letter-spacing:.01em}
   .top .brand em{font-style:normal;color:var(--hazard)}
   .top .tag{font-size:11.5px;color:#b7ab99;display:block;margin-top:-1px;font-weight:600}
   .top .back{margin-inline-start:auto;font-size:12px;font-weight:800;color:#cfc4b2;background:none;border:none;padding:6px 8px;min-height:44px}
+  /* כותרת הבית: הלוגו הוא הכותרת (השם כתוב בתוכו), גדול ובמרכז */
+  .top.big{flex-direction:column;gap:8px;padding:18px 16px 6px;text-align:center}
+  .top.big h1{margin:0;line-height:0}
+  .top.big .logo{width:132px;height:132px;border-radius:24px;box-shadow:0 8px 22px rgba(0,0,0,.5);display:block}
+  .top.big .tag{font-size:15px;color:#e9dfce;font-weight:700;margin:0}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   /* ===== home ===== */
-  .promise .adline{display:block;margin-top:6px;color:#b7ab99;font-size:12px;font-weight:600}
+  .promise .adline{display:block;margin-top:0;padding-top:8px;border-top:1px solid rgba(255,255,255,.1);color:#b7ab99;font-size:12px;font-weight:600}
   .promise .adline a{text-decoration:underline;color:#e9dfce}
   .promise{background:var(--coal);color:#e9dfce;font-size:12px;font-weight:600;text-align:center;padding:0 16px 14px;
     background-image:repeating-linear-gradient(-45deg,transparent 0 14px,rgba(242,179,44,.05) 14px 16px)}
@@ -61,14 +67,35 @@
   .cchip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;min-height:44px;font-size:13px;font-weight:700;color:var(--muted)}
   .cchip.on{background:var(--coal);border-color:var(--coal);color:#fff}
   .sec{font-size:15px;font-weight:900;margin:18px 18px 10px}
+  /* עולמות: פחחות וגגות / כלי עבודה / לבית — נבנים ממה שיש */
+  .worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;padding:0 14px}
+  .wbtn{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:9px 4px 8px;min-height:64px;font-size:12.5px;font-weight:800;color:var(--ink);text-align:center;cursor:pointer}
+  .wbtn svg{width:24px;height:24px;display:block;margin:0 auto 4px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .wbtn.on{background:var(--coal);border-color:var(--coal);color:#fff}.wbtn.on svg{stroke:var(--hazard)}
+  .wsec{display:flex;justify-content:space-between;align-items:baseline;margin:20px 18px 10px}
+  .wsec h2{font-size:16px;font-weight:900;margin:0}
+  .wsec a{font-size:13.5px;font-weight:800;color:var(--seal);min-height:44px;display:inline-flex;align-items:center;margin-block:-12px}
+  .catbar.sub{margin-top:10px}
   .top h1.brand{margin:0;line-height:inherit}
   .amz{display:block;direction:ltr;unicode-bidi:isolate}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
   .rc{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);overflow:hidden;display:block}
   .rc .im{height:120px;background:linear-gradient(155deg,#453e35,#2c2620);position:relative;overflow:hidden;display:grid;place-items:center;color:#b7ab99;font-size:10px;font-weight:700}
   .rc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .rc .im .tg{position:absolute;top:7px;inset-inline-start:7px;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:6px;background:var(--seal);color:#fff;transform:rotate(-3deg);z-index:1}
-  .rc .im .tg.c{background:var(--hazard);color:var(--coal)}
+  .rc .im .tg{position:absolute;top:7px;inset-inline-start:7px;font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:7px;transform:rotate(-3deg);z-index:1}
+  /* מדבקות-מצב: אפור = הוזמן ובדרך · כתום = בבדיקה עכשיו · ירוק עם וי = עבר את המבחן */
+  .tg,.badge{display:inline-flex;align-items:center;gap:5px;color:#fff}
+  .tg.o,.badge.o{background:#6E665C}
+  .tg.c,.badge.c{background:var(--orange)}
+  .tg.t,.badge.t{background:var(--green);animation:pulse 2.8s ease-out infinite}
+  .tg.t::after,.badge.t::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.42) 50%,transparent 70%);background-size:250% 100%;animation:shine 3.6s 1s ease-in-out infinite;pointer-events:none}
+  .ck{width:15px;height:15px;flex:none}
+  .ck path{stroke-dasharray:20;stroke-dashoffset:20;animation:draw .7s .3s ease-out forwards}
+  .badge .ck{width:17px;height:17px}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,157,85,.55)}70%{box-shadow:0 0 0 10px rgba(31,157,85,0)}100%{box-shadow:0 0 0 0 rgba(31,157,85,0)}}
+  @keyframes shine{0%{background-position:150% 0}40%,100%{background-position:-60% 0}}
+  @media (prefers-reduced-motion:reduce){.tg.t,.badge.t,.tg.t::after,.badge.t::after{animation:none}.ck path{animation:none;stroke-dashoffset:0}}
   .rc .b{padding:9px 11px}
   .rc .b .t{font-weight:800;font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
   .rc .b .pun{color:var(--muted);font-size:11px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -96,11 +123,46 @@
   .errbox button{margin-top:12px;border:1px solid var(--line);background:#fff;color:var(--seal);
     border-radius:11px;padding:11px 22px;min-height:44px;font-weight:800;font-size:14px;font-family:inherit}
   /* איך אני בודק — שכבת-אמון בבית */
-  .howbox{margin:26px 14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:14px 16px}
+  .about{margin:26px 14px 0;background:var(--coal);color:#e9dfce;border-radius:14px;padding:14px 16px}
+  .about b{display:block;color:var(--hazard);font-size:14px;font-weight:900;margin-bottom:4px}
+  .about p{margin:0;font-size:14px;line-height:1.6}
+  .about .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
+  .about a{color:#fff;font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+  .howbox{margin:14px 14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:14px 16px}
   .howbox b{display:block;font-size:14px;font-weight:900;margin-bottom:8px}
   .howbox .steps{display:grid;gap:7px}
   .howbox .steps div{font-size:13px;color:var(--ink);padding-inline-start:22px;position:relative}
   .howbox .steps div::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--jade);font-weight:900}
+  /* מהסרטון האחרון */
+  .latest{display:flex;gap:12px;align-items:center;margin:14px 14px 0;background:var(--coal);color:#fff;border-radius:16px;padding:10px;box-shadow:var(--sh)}
+  .latest .lv{position:relative;flex:none;width:96px;height:120px;border-radius:12px;overflow:hidden;background:#000}
+  .latest .lv img{width:100%;height:100%;object-fit:cover}
+  .latest .play{position:absolute;inset:0;margin:auto;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid #fff}
+  .latest .play::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff;transform:translateX(2px)}
+  .latest .lt{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .latest small{color:var(--hazard);font-weight:800;font-size:12.5px}
+  .latest b{font-size:15px;line-height:1.3}
+  .latest .go{color:#cfc4b2;font-size:13px;font-weight:700}
+  /* מספר-הכלי */
+  .rc .im .no{position:absolute;bottom:7px;left:7px;z-index:1;background:rgba(34,30,25,.82);color:#fff;font-size:11px;font-weight:800;padding:1px 7px;border-radius:6px;direction:ltr}
+  .pno{color:var(--hazard);font-weight:800;font-size:13px;margin-top:14px;direction:ltr;text-align:right}
+  .pno + h1{margin-top:2px}
+  .rc .im .prem{position:absolute;bottom:7px;right:7px;z-index:1;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:6px}
+  .rc .im img.ext{object-fit:contain;background:#fff;padding:8px}
+  .rc .b .p.amzp{color:var(--muted);font-size:12.5px;font-weight:800}
+  /* חוות-הדעת של אור */
+  .voice{background:var(--coal);color:#fff;border-radius:16px;margin:14px;padding:14px 16px}
+  .voice .vh{font-weight:900;font-size:14.5px;color:var(--hazard);margin-bottom:6px}
+  .voice p{margin:0;font-size:15px;font-weight:600;line-height:1.6;color:#f0e9dc}
+  .voice .vn{margin-top:8px;color:#b7ab99;font-size:13px}
+  .voice .who{margin-top:10px}
+  /* תנועה עדינה */
+  .rc{transition:transform .18s ease, box-shadow .18s ease}
+  @media (hover:hover){ .rc:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(38,33,28,.14)} }
+  .cta .ctabtn{transition:transform .12s ease} .cta .ctabtn:active{transform:scale(.98)}
+  @media (prefers-reduced-motion:reduce){ .rc,.cta .ctabtn{transition:none} .rc:hover{transform:none} }
+  :focus-visible{outline:3px solid var(--hazard);outline-offset:2px;border-radius:6px}
+  .hero h1:focus{outline:none}
   .notice{margin:14px 14px 0;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--hazard);border-radius:12px;padding:11px 14px;font-size:14px;font-weight:700}
   .foot a{text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
   .foot nav{margin-bottom:6px}
@@ -115,8 +177,7 @@
   .hero .shot .main img,.hero .shot .main video{width:100%;height:100%;object-fit:cover}
   .hero .shot .main video{position:absolute;inset:0;object-fit:contain;background:#000}  /* סרטון לאורך: כולו בתוך המסגרת, עם כפתורי-הנגן גלויים */
   .hero .shot .pht{color:#cfc4b2;font-weight:800;font-size:13px;text-align:center;padding:20px}
-  .hero .badge{position:absolute;top:13px;inset-inline-start:13px;background:var(--seal);color:#fff;font-weight:900;font-size:12.5px;padding:7px 14px;border-radius:9px;transform:rotate(-3deg);box-shadow:0 5px 14px rgba(194,47,32,.45);z-index:2}
-  .hero .badge.c{background:var(--hazard);color:var(--coal)}
+  .hero .badge{position:absolute;top:13px;inset-inline-start:13px;font-weight:900;font-size:12.5px;padding:7px 14px;border-radius:9px;transform:rotate(-3deg);box-shadow:0 5px 14px rgba(0,0,0,.35);z-index:2}
   .hero .mine{position:absolute;bottom:12px;inset-inline-end:12px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:10.5px;font-weight:800;padding:4px 11px;border-radius:8px;z-index:2}
   .thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
   .thumbs::-webkit-scrollbar{display:none}
@@ -147,7 +208,8 @@
   .verdictline{margin-top:13px;border-top:1px solid #3a332b;padding-top:11px;font-size:14px;font-weight:600;color:#f0e9dc}
   .who{display:flex;align-items:center;gap:8px;margin-top:9px;color:#b7ab99;font-size:11.5px}
   .who .face{width:28px;height:28px;border-radius:50%;background:linear-gradient(150deg,#5a5044,#3c352d);border:1px solid #4a4238;flex:none}
-  .candbox{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--hazard);border-radius:12px;margin:14px;padding:12px 14px;color:var(--ink);font-size:13.5px;font-weight:600;box-shadow:var(--sh)}
+  .candbox.o{border-inline-start-color:#6E665C}
+  .candbox{background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--orange);border-radius:12px;margin:14px;padding:12px 14px;color:var(--ink);font-size:13.5px;font-weight:600;box-shadow:var(--sh)}
 
   .pm{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 14px}
   .pm .col{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 13px;font-size:13px;box-shadow:var(--sh)}
@@ -160,14 +222,16 @@
 
   .cta{position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:0 auto;padding:10px 14px calc(16px + env(safe-area-inset-bottom));z-index:20;
     background:linear-gradient(180deg,rgba(245,241,232,0),var(--paper) 40%)}
-  .cta button{width:100%;border:none;background:var(--seal);color:#fff;border-radius:15px;padding:16px;font-weight:900;font-size:17.5px;box-shadow:0 8px 24px rgba(194,47,32,.38)}
+  .cta .ctabtn{display:block;text-align:center;width:100%;border:none;background:var(--seal);color:#fff;border-radius:15px;padding:16px;font-weight:900;font-size:17.5px;box-shadow:0 8px 24px rgba(194,47,32,.38)}
   .cta .sub{text-align:center;color:var(--muted);font-size:12px;margin-top:5px}
 
   /* ===== מסך רחב: פריסת-מחשב אמיתית ===== */
   @media (min-width:768px){
     .phone{max-width:1040px;padding-bottom:56px}
     .top{padding:20px 30px 18px;gap:14px}
-    .top .stamp{width:54px;height:54px;font-size:11px;border-radius:11px}
+    .top,.promise{box-shadow:0 0 0 100vmax var(--coal);clip-path:inset(0 -100vmax)}
+    .latest{margin:22px 26px 0;padding:12px}
+    .top .stamp{width:58px;height:58px;font-size:11px;border-radius:12px}
     .top .brand{font-size:23px}
     .top .tag{font-size:12.5px}
     .top .back{font-size:14px}
@@ -175,6 +239,9 @@
     .search{max-width:580px;margin:22px auto 8px}
     .search input{padding:14px 18px;font-size:16px}
     .catbar{flex-wrap:wrap;overflow:visible;justify-content:center;padding:6px 24px 2px;gap:10px}
+    .worlds{max-width:580px;margin:0 auto;padding:6px 0 0}
+    .wsec{margin:32px 26px 14px}.wsec h2{font-size:20px}
+    .top.big .logo{width:150px;height:150px}
     .cchip{font-size:14px;padding:8px 18px}
     .sec{font-size:20px;margin:30px 26px 16px}
     .grid{grid-template-columns:repeat(3,1fr);gap:20px;padding:0 26px}
@@ -194,7 +261,7 @@
     .pinfo{display:flex;flex-direction:column;gap:16px}
     .pinfo>*{margin:0 !important}
     .cta{position:static;max-width:none;margin:0;padding:0;background:none;z-index:auto}
-    .cta button{padding:17px;font-size:18px}
+    .cta .ctabtn{padding:17px;font-size:18px}
     .cta .sub{margin-top:8px}
     .rel{grid-template-columns:repeat(4,1fr);margin:22px 26px 0}
     .disc{margin:24px 26px 0}
@@ -203,18 +270,19 @@
     .phone{max-width:1160px}
     .grid{grid-template-columns:repeat(4,1fr)}
   }
+  /* מסך נמוך / הגדלת טקסט: הכפתור לא דביק (אחרת הוא מכסה חצי מסך) — בסוף, כדי לגבור על .cta הרגיל */
+  @media (max-height:520px), (max-width:300px){ .cta{position:static;background:none;padding:10px 14px 0} .phone{padding-bottom:30px !important} }
 </style>
 </head>
 <body>
 <div id="app">
   <!-- שלד סטטי: נצבע מיד, לפני שה-JS וה-DB עונים. renderHome/renderProduct דורסים אותו. -->
   <div class="phone">
-    <div class="top">
-      <div class="stamp">סיני<br>אבל<br>טוב</div>
-      <div><span class="brand">סיני <em>אבל טוב</em></span><span class="tag">כלים שעברו אצלי בשטח. בלי הימורים.</span></div>
+    <div class="top big">
+      <img class="logo" src="icons/mark-256.jpg" alt="סיני אבל טוב" width="132" height="132">
+      <span class="tag">נבדק בשטח. נבחן לאורך זמן.</span>
     </div>
-    <div class="promise">מזמין, בודק במו-ידיי, ונותן חותמת רק למה שעובד.</div>
-    <div class="search"><input type="search" placeholder="חפש כלי..." aria-hidden="true" tabindex="-1"></div>
+    <div class="search"><input type="search" placeholder="חפשו מוצר, או מספר מהסרטון (למשל 12)" aria-hidden="true" tabindex="-1"></div>
     <h2 class="sec">נוספו לאחרונה</h2>
     <div class="grid">
       <div class="sk"><div class="im shimmer"></div><div class="b"><div class="ln"></div><div class="ln s"></div></div></div>
@@ -225,6 +293,14 @@
   </div>
 </div>
 
+<script>
+  // כניסה ישירה לכלי (מלינק בביו/וואטסאפ): שלד של דף-כלי במקום שלד של דף-הבית, עד שהנתונים מגיעים
+  if (/^#(p\/|\d)/.test(location.hash)) {
+    var g = document.querySelector('#app .phone');
+    if (g) g.innerHTML = '<div class="top"><div class="stamp"></div><div><span class="brand">סיני <em>אבל טוב</em></span><span class="tag">נבדק בשטח. נבחן לאורך זמן.</span></div></div>' +
+      '<div class="hero"><div class="shot shimmer"></div><div class="sk" style="background:none;border:none;margin-top:16px"><div class="ln" style="height:20px;width:80%"></div><div class="ln s"></div></div></div>';
+  }
+</script>
 <script src="config.js"></script>
 <script type="module">
 // בלי ספרייה חיצונית: קריאה ישירה ל-REST של Supabase (פחות ~240KB, ואין תלות ב-CDN חיצוני).
@@ -239,7 +315,30 @@ async function api(path, opts = {}, ms = 8000){
 }
 const el = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const CATEGORIES = ['כלים חשמליים','כלי-יד','מדידה ולייזר','אחסון וסדר','בטיחות'];
+// הקטגוריות נבנות ממה שיש בפועל (קטגוריה ריקה לא מוצגת). שם-תצוגה ידידותי לקטגוריות מהמסד:
+const CAT_LABEL = { 'תפרים וסימור': 'קיפול ותפרים', 'מדידה וסימון': 'מדידה וסימון' };
+const catLabel = c => CAT_LABEL[c] || c;
+function categories(list = PRODUCTS){
+  const n = {}; list.forEach(p => { if (p.category) n[p.category] = (n[p.category] || 0) + 1; });
+  return Object.keys(n).sort((a, b) => n[b] - n[a]);
+}
+// חיפוש: גם באנגלית ובכתיב אחר (מה שאומרים בסרטון), וגם לפי מספר-הכלי
+const ALIAS = { makita: 'מקיטה', starlock: 'סטארלוק', bessey: 'בסי', stubai: 'שטובאי', toughbuilt: 'טאףבילט' };
+const hasWord = (h, w) => (' ' + h + ' ').includes(' ' + w + ' ');
+// התאמה לתחילת מילה (גם אחרי אות-שימוש: ה/ב/ל/מ/ש/ו/כ) — "עלי" לא ימצא את "נועלים"
+const matchWord = (h, w) => h.split(' ').some(x => x.startsWith(w) || (x.length > w.length && 'הבלמשוכ'.includes(x[0]) && x.slice(1).startsWith(w)));
+const norm = s => String(s || '').toLowerCase().replace(/[״"'׳\-–—]/g, '').replace(/\s+/g, ' ').trim();
+function haystack(p){
+  const store = isAmazon(p) ? 'אמזון amazon' : 'עלי אקספרס עליאקספרס aliexpress';
+  const words = [p.title, p.punchline, p.brand, p.category, catLabel(p.category), p.verdict, ...(p.pros || []), store, p.n ? `#${p.n}` : ''];
+  let h = norm(words.join(' ')).replace(/[(),.:;!?]/g, ' ');
+  for (const [en, he] of Object.entries(ALIAS)) { if (hasWord(h, en)) h += ' ' + he; if (hasWord(h, he)) h += ' ' + en; }
+  return h;
+}
+// תמונה קטנה לכרטיס: לשרת של עלי אפשר לבקש גרסה מוקטנת (במקום 2000 פיקסלים)
+// תמונה ראשית בדף כלי: מעלי — גרסה של 960 פיקסלים (מספיק לטלפון, במקום 2000)
+const heroUrl = u => /alicdn\.com\/kf\/[^?]+\.(jpg|jpeg|png)$/i.test(u) ? `${u}_960x960.jpg` : u;
+const thumbUrl = u => /alicdn\.com\/kf\/[^?]+\.(jpg|jpeg|png)$/i.test(u) ? `${u}_350x350.jpg` : u;
 const HEB_MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
 const fmtMonth = d => { if (!d) return ''; const dt = new Date(d); return isNaN(dt) ? '' : `${HEB_MONTHS[dt.getMonth()]} ${dt.getFullYear()}`; };
 const isAmazon = p => String(p.marketplace || '').startsWith('amazon');
@@ -253,14 +352,41 @@ const extImages = p => (p.external_images || []).map(safeUrl).filter(Boolean);
 function cardImg(p){
   const mi = (p.my_media || []).find(m => m.type === 'image');
   if (mi) return mediaUrl(mi.path);
-  return extImages(p)[0] || null;
+  return extImages(p)[0] || p.poster || null;
 }
-const brandHeader = back => `
+// תמונת-מוצר (רקע לבן מהחנות) מוצגת שלמה; צילום של אור / פריים מהסרטון ממלא את המסגרת
+function cardImgHtml(p, alt){
+  const img = cardImg(p);
+  if (!img) return 'אין תמונה';
+  const ext = extImages(p).includes(img);
+  const src = ext ? (p.thumb && img === extImages(p)[0] ? p.thumb : thumbUrl(img)) : img;
+  return `<img class="${ext ? 'ext' : 'own'}" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+}
+const TAGLINE = 'נבדק בשטח. נבחן לאורך זמן.';
+const brandHeader = back => back ? `
   <div class="top">
-    <div class="stamp">סיני<br>אבל<br>טוב</div>
-    <div>${back ? '<span class="brand">' : '<h1 class="brand">'}סיני <em>אבל טוב</em>${back ? '</span>' : '</h1>'}<span class="tag">כלים שעברו אצלי בשטח. בלי הימורים.</span></div>
-    ${back ? '<button class="back" id="go-home">→ לכל הכלים</button>' : ''}
-  </div>`;
+    <div class="stamp" aria-hidden="true"></div>
+    <div><span class="brand">סיני <em>אבל טוב</em></span><span class="tag">${TAGLINE}</span></div>
+    <button class="back" id="go-home">→ לכל המוצרים</button>
+  </div>` : `
+  <header class="top big">
+    <h1><img class="logo" src="icons/mark-256.jpg" alt="סיני אבל טוב" width="132" height="132"></h1>
+    <span class="tag">${TAGLINE}</span>
+  </header>`;
+// מדבקת-מצב: אפור = הוזמן ובדרך · כתום = בבדיקה · ירוק עם וי מונפש = עבר את המבחן
+const CHECK = '<svg class="ck" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7.2" fill="#fff"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TIER = { tested: ['t', 'עבר את המבחן'], candidate: ['c', 'בבדיקה עכשיו'], ordered: ['o', 'הוזמן — בדרך'] };
+const tierOf = p => TIER[p.tier] ? p.tier : 'candidate';
+const tierTag = (p, cls = 'tg') => { const [k, txt] = TIER[tierOf(p)]; return `<span class="${cls} ${k}">${k === 't' ? CHECK : ''}${txt}</span>`; };
+// עולמות. עד שלכל מוצר יש שדה world במסד — ניחוש לפי הקטגוריה והשם (כלי שקשור לפח → פחחות)
+const WORLDS = [
+  { k: 'pach', label: 'פחחות וגגות', slug: 'פחחות', alt: 'pach', icon: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>' },
+  { k: 'work', label: 'כלי עבודה', slug: 'כלי-עבודה', alt: 'work', icon: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>' },
+  { k: 'home', label: 'לבית', slug: 'לבית', alt: 'home', icon: '<path d="M9 21V12h6v9"/><path d="M4 21V9l8-6 8 6v12z"/>' },
+];
+const PACH_CATS = ['חיתוך פח', 'תפרים וסימור', 'מדידה וסימון', 'כלי פחחות'];
+const worldOf = p => WORLDS.some(w => w.k === p.world) ? p.world
+  : (PACH_CATS.includes(p.category) || /פח|גג/.test(p.title || '')) ? 'pach' : 'work';
 
 let PRODUCTS = [];
 let loadError = false;
@@ -268,34 +394,56 @@ let clickSrc = 'site';   // מקור-התנועה (?src=) — נשמר ונשל�
 async function load(){
   // הטבלה משותפת לשני האתרים (פיבוט 18.7.2026). הסינון לעלי-אקספרס בלבד מעולם לא עלה לאוויר,
   // וב-6.10.2026 אור פרסם כאן גם מוצרי-אמזון — לכן מוצג כל מה שמפורסם, עד שיוחלט אחרת.
+  // במקביל: העותק הסטטי — ממנו לוקחים תמונה-מתוך-הסרטון (poster) לכלים בלי תמונה
+  const snap = fetch('products.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
   try {
     PRODUCTS = await api('products?select=*&status=eq.published&order=published_at.desc') || [];
+    const s = await snap;      // קובץ קטן; ממנו: מספר-הכלי, ופריים מהסרטון
+    const numbers = (s && s.numbers) || {};
+    for (const p of PRODUCTS) {
+      const q = ((s && s.products) || []).find(x => x.id === p.id);
+      if (q) { p.poster = q.poster; p.vposter = q.vposter; p.thumb = q.thumb; p.captions = q.captions; p.built = true; }
+      if (numbers[p.id]) p.n = numbers[p.id];      // גם כלי שחזר לאתר מקבל את המספר הקבוע שלו
+    }
+    // כלי שפורסם אחרי הבנייה האחרונה: מקבל את המספר הבא — באותו סדר ובאותו מונה של הבנייה
+    let next = Math.max((s && s.next_n) || 0, Math.max(0, ...PRODUCTS.map(p => p.n || 0)) + 1);
+    for (const p of PRODUCTS.filter(p => !p.n).sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)))) p.n = next++;
   } catch (e) {
     // המסד לא עונה (נפל/הושהה) — מציגים את העותק הסטטי שנוצר בפרסום האחרון (build-static.mjs)
     try {
       const r = await fetch('products.json', { cache: 'no-cache' });
       if (!r.ok) throw new Error();
       PRODUCTS = (await r.json()).products || [];
+      PRODUCTS.forEach(p => { p.built = true; });
     } catch { loadError = true; renderError(); return; }
   }
   loadError = false; route();
 }
 // hash בפורמט  p/<id>?src=wa  — מפריד מזהה מפרמטרים
 function parseHash(){
+  const hw = decodeURIComponent(location.hash.slice(1)).split('?')[0];
+  const w = WORLDS.find(x => x.slug === hw || x.alt === hw.toLowerCase());
+  if (w) return { id: null, world: w.k, src: new URLSearchParams(location.hash.split('?')[1] || '').get('src') };
+  const num = location.hash.slice(1).match(/^(\d{1,4})(?:\?(.*))?$/);   // "כלי מספר 12" מהסרטון: .../#12
+  if (num) { const p = PRODUCTS.find(x => x.n === Number(num[1])); return { id: p ? p.id : 'n' + num[1], src: new URLSearchParams(num[2] || '').get('src') }; }
   const m = location.hash.slice(1).match(/^p\/([^?]+)(?:\?(.*))?$/);
   if (!m) return { id: null, src: null };
   return { id: m[1], src: new URLSearchParams(m[2] || '').get('src') };
 }
 function route(){
   if (loadError) return renderError();
-  const { id, src: hashSrc } = parseHash();
+  const { id, world, src: hashSrc } = parseHash();
+  if (world) { if (homeWorld !== world) homeCat = 'all'; homeWorld = world; }
+  else if (!id) homeWorld = 'all';
   // מקור-תנועה גם מכתובת רגילה: לינק בביו של טיקטוק = .../?src=tiktok
   const src = hashSrc || new URLSearchParams(location.search).get('src');
   if (src) clickSrc = src.replace(/[^a-z0-9_-]/gi, '').slice(0, 24) || 'site';
   const p = id && PRODUCTS.find(x => x.id === id);
-  p ? renderProduct(p) : renderHome(!!id);
-  window.scrollTo(0, 0);
+  if (current === null && p) homeScroll = window.scrollY;      // יוצאים מהבית לכלי — זוכרים איפה היינו
+  if (p) { renderProduct(p); window.scrollTo(0, 0); const h = document.querySelector('.hero h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  else { current = null; renderHome(!!id); window.scrollTo(0, id ? 0 : homeScroll); }
 }
+let homeScroll = 0;
 window.addEventListener('hashchange', route);
 function renderError(){
   el('app').innerHTML = `
@@ -303,7 +451,7 @@ function renderError(){
       ${brandHeader(false)}
       <div class="grid"><div class="errbox">
         <b>משהו נתקע בטעינה</b>
-        רגע של חוסר-חיבור, כנראה. נסה שוב עוד רגע.
+        כנראה בעיית חיבור רגעית. נסו שוב.
         <br><button type="button" id="err-retry">רענן</button>
       </div></div>
     </div>`;
@@ -311,79 +459,123 @@ function renderError(){
 }
 
 // ===== מסך-הבית =====
-let homeSearch = '', homeCat = 'all';
+let homeSearch = '', homeCat = 'all', homeWorld = 'all';
+const worldsInUse = () => WORLDS.filter(w => PRODUCTS.some(p => worldOf(p) === w.k));
 function renderHome(missing){
-  const cats = ['all', ...CATEGORIES];
+  current = null;
+  const ws = worldsInUse();
+  if (homeWorld !== 'all' && !ws.some(w => w.k === homeWorld)) homeWorld = 'all';
+  const inWorld = PRODUCTS.filter(p => homeWorld === 'all' || worldOf(p) === homeWorld);
+  const cats = ['all', ...categories(inWorld)];
+  if (!cats.includes(homeCat)) homeCat = 'all';
+  // הכלי האחרון שיש לו סרטון שלי — בראש הבית (מי שהגיע מסרטון מוצא אותו מיד)
+  const latest = PRODUCTS.filter(p => p.vposter).sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)))[0];
+  const latestHtml = latest ? `
+      <a class="latest" href="#p/${esc(latest.id)}">
+        <span class="lv"><img src="${esc(latest.vposter)}" alt="" loading="eager"><span class="play" aria-hidden="true"></span></span>
+        <span class="lt"><small>מהסרטון האחרון${latest.n ? ` · כלי #${latest.n}` : ''}</small><b>${esc(latest.title)}</b><span class="go">לצפייה ולפרטים ←</span></span>
+      </a>` : '';
   el('app').innerHTML = `
     <main class="phone">
       ${brandHeader(false)}
-      <div class="promise">מזמין, בודק במו-ידיי, ונותן חותמת רק למה שעובד.<small class="adline">גילוי נאות: קישורי-שותפים — אני מקבל עמלה קטנה, בלי תוספת מחיר לכם. <a href="disclosure.html">פרטים</a></small></div>
-      <div class="search"><input id="q" type="search" aria-label="חיפוש כלי" placeholder="חפש כלי..." value="${esc(homeSearch)}"></div>
-      <div class="catbar" id="catbar">${cats.map(c => `<button type="button" class="cchip${homeCat === c ? ' on' : ''}" data-c="${esc(c)}">${c === 'all' ? 'הכל' : esc(c)}</button>`).join('')}</div>
-      ${missing ? '<div class="notice" role="status">הכלי שחיפשת כבר לא ברשימה. הנה כל מה שכן.</div>' : ''}
-      <h2 class="sec">נוספו לאחרונה</h2>
-      <div class="grid" id="home-grid"></div>
+      <div class="promise"><small class="adline">גילוי נאות: הקישורים כאן הם קישורי-שותפים. אני מקבל עמלה קטנה, ואתם לא משלמים יותר. <a href="disclosure.html">פרטים</a></small></div>
+      <div class="search"><input id="q" type="search" aria-label="חיפוש מוצר" placeholder="חפשו מוצר, או מספר מהסרטון (למשל 12)" value="${esc(homeSearch)}"></div>
+      ${ws.length > 1 ? `<nav class="worlds" id="worlds" aria-label="עולמות">${[{ k: 'all', label: 'הכל', icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' }, ...ws].map(w => `<button type="button" class="wbtn${homeWorld === w.k ? ' on' : ''}" data-w="${w.k}" aria-pressed="${homeWorld === w.k}"><svg viewBox="0 0 24 24" aria-hidden="true">${w.icon}</svg>${esc(w.label)}</button>`).join('')}</nav>` : ''}
+      ${homeWorld !== 'all' || ws.length <= 1 ? `<div class="catbar${ws.length > 1 ? ' sub' : ''}" id="catbar">${cats.map(c => `<button type="button" class="cchip${homeCat === c ? ' on' : ''}" data-c="${esc(c)}">${c === 'all' ? 'הכל' : esc(catLabel(c))}</button>`).join('')}</div>` : ''}
+      ${missing ? '<div class="notice" role="status">המוצר שחיפשתם כבר לא באתר. הנה כל השאר.</div>' : ''}
+      ${homeWorld === 'all' ? latestHtml : ''}
+      <div id="home-grid"></div>
+      <div class="about">
+        <b>מי אני</b>
+        <p>אור, קבלן גגות ופחחות ("אור בגג"). את הכלים כאן אני קונה בכסף שלי ובודק בעבודה על גגות אמיתיים.</p>
+        <div class="links">${SINI_CONFIG.tiktok ? `<a href="https://www.tiktok.com/@${esc(SINI_CONFIG.tiktok)}" target="_blank" rel="noopener">הסרטונים שלי בטיקטוק ←</a>` : ''}<a href="https://orperias-coder.github.io/or-bagag-site/" target="_blank" rel="noopener">צריכים עבודת גג? אור בגג ←</a></div>
+      </div>
       <div class="howbox">
         <b>איך אני בודק</b>
         <div class="steps">
-          <div>מזמין את הכלי בכסף שלי — לא דוגמית מהיצרן.</div>
-          <div>מפעיל אותו בעבודת-אמת בשטח, לא בסרטון-סטודיו.</div>
-          <div>נותן ציונים וחוות-דעת כנה — וגם מה שפחות טוב.</div>
-          <div>רק מה שעובד אצלי מקבל חותמת "נבדק". מה שעוד בבדיקה — מסומן ככה בבירור.</div>
+          <div>רוב הכלים זולים, מעלי-אקספרס. כשאין תחליף זול שעובד — יש גם כלי מקצועי, מסומן "פרימיום".</div>
+          <div>קונה את הכלי בכסף שלי — לא מקבל אותו חינם מהיצרן.</div>
+          <div>עובד איתו בעבודה אמיתית בשטח, לא באולפן.</div>
+          <div>כותב מה שאני באמת חושב — גם מה שפחות טוב.</div>
+          <div>מדבקה ירוקה "עבר את המבחן" — רק למה שעבד אצלי לאורך זמן. כתומה — בבדיקה עכשיו. אפורה — הזמנתי, בדרך.</div>
         </div>
       </div>
       <footer class="foot"><nav aria-label="מידע על האתר"><a href="disclosure.html">גילוי נאות</a> · <a href="privacy.html">פרטיות</a> · <a href="accessibility.html">נגישות</a></nav>הקישורים באתר הם קישורי-שותפים · סיני אבל טוב · הבדיקות של אור${AMZ_LINE}<div class="tm">שמות המותגים הם סימני-מסחר של בעליהם, ומוזכרים רק לתיאור המוצר.</div></footer>
     </main>`;
   el('q').addEventListener('input', e => { homeSearch = e.target.value; renderGrid(); });
-  el('catbar').querySelectorAll('.cchip').forEach(b => b.addEventListener('click', () => {
+  if (el('worlds')) el('worlds').querySelectorAll('.wbtn').forEach(b => b.addEventListener('click', () => setWorld(b.dataset.w)));
+  if (el('catbar')) el('catbar').querySelectorAll('.cchip').forEach(b => b.addEventListener('click', () => {
     homeCat = b.dataset.c;
     el('catbar').querySelectorAll('.cchip').forEach(x => x.classList.toggle('on', x === b));
     renderGrid();
   }));
   renderGrid();
 }
-function renderGrid(){
-  const box = el('home-grid'); if (!box) return;
-  const q = homeSearch.trim().toLowerCase();
-  let items = PRODUCTS.filter(p => homeCat === 'all' || p.category === homeCat);
-  if (q) items = items.filter(p => (p.title + ' ' + (p.punchline || '')).toLowerCase().includes(q));
-  if (!items.length) {
-    box.innerHTML = !PRODUCTS.length
-      ? `<div class="zero"><div class="seal"></div>
-          <h4>המוצרים הראשונים עולים ממש עכשיו</h4>
-          <p>אני אור, קבלן גגות. אני מזמין כלים מעלי-אקספרס, בודק אותם בעצמי בעבודה בשטח — ורק מה שבאמת עובד נכנס לכאן. שווה לחזור בקרוב.</p></div>`
-      : q
-        ? `<div class="emptybox">לא מצאתי כלי בשם הזה. נסה מילה אחרת, או עיין בקטגוריות.</div>`
-        : `<div class="emptybox">עוד אין כלום בקטגוריה הזו — בקרוב.</div>`;
-    return;
-  }
-  box.innerHTML = items.map(p => {
-    const img = cardImg(p);
-    const tag = p.tier === 'tested' ? '<span class="tg">נבדק ✓</span>' : '<span class="tg c">בבדיקה עכשיו</span>';
-    return `<a class="rc" href="#p/${esc(p.id)}">
-      <div class="im">${tag}${img ? `<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : 'אין תמונה'}</div>
+// עולם נבחר = כתובת משלו (…/#פחחות), כדי שאפשר לשלוח לינק ישיר
+function setWorld(k){
+  const w = WORLDS.find(x => x.k === k);
+  homeWorld = w ? k : 'all'; homeCat = 'all';
+  const h = w ? '#' + w.slug : '';
+  if (decodeURIComponent(location.hash) !== h) history.pushState(null, '', h || location.pathname + location.search);
+  renderHome(false); window.scrollTo(0, 0);
+}
+const cardHtml = p => `<a class="rc" href="#p/${esc(p.id)}">
+      <div class="im">${tierTag(p)}${p.n ? `<span class="no">#${p.n}</span>` : ''}${p.grade === 'premium' ? '<span class="prem">פרימיום</span>' : ''}${cardImgHtml(p, p.title)}</div>
       <div class="b">
         <div class="t">${esc(p.title)}</div>
         ${p.punchline ? `<div class="pun">${esc(p.punchline)}</div>` : ''}
-        ${p.price_approx && !isAmazon(p) ? `<div class="p" dir="ltr">₪${Math.round(p.price_approx)}</div>` : ''}
+        ${p.price_approx && !isAmazon(p) ? `<div class="p" dir="ltr">₪${Math.round(p.price_approx)}</div>` : isAmazon(p) ? '<div class="p amzp">המחיר באמזון</div>' : ''}
       </div>
     </a>`;
-  }).join('');
+function renderGrid(){
+  const box = el('home-grid'); if (!box) return;
+  const raw = homeSearch.trim(), q = norm(raw).replace(/^#/, '');
+  const ws = worldsInUse();
+  if (!q && homeWorld === 'all' && ws.length > 1) {
+    // "הכל": שורה לכל עולם — 4 האחרונים, ו"לכל ה-X"
+    box.innerHTML = ws.map(w => {
+      const list = PRODUCTS.filter(p => worldOf(p) === w.k);
+      return `<div class="wsec"><h2>${esc(w.label)}</h2>${list.length > 4 ? `<a href="#${esc(w.slug)}" data-w="${w.k}">לכל ה-${list.length} ←</a>` : ''}</div>
+        <div class="grid">${list.slice(0, 4).map(cardHtml).join('')}</div>`;
+    }).join('');
+    box.querySelectorAll('a[data-w]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); setWorld(a.dataset.w); }));
+    return;
+  }
+  let items = PRODUCTS.filter(p => (homeWorld === 'all' || worldOf(p) === homeWorld) && (homeCat === 'all' || p.category === homeCat));
+  if (q) {
+    const byNum = /^\d+$/.test(q) ? items.filter(p => p.n === Number(q)) : [];
+    // "#12" = רק הכלי מספר 12; "12" = הכלי הזה קודם, ואחריו כלים שהמספר מופיע אצלם (למשל 280 מ"מ)
+    const text = raw.startsWith('#') ? [] : items.filter(p => q.split(' ').every(w => matchWord(haystack(p), w)));
+    items = [...byNum, ...text.filter(p => !byNum.includes(p))];
+  }
+  const head = q ? '' : `<h2 class="sec">${homeWorld === 'all' ? 'נוספו לאחרונה' : esc(WORLDS.find(w => w.k === homeWorld).label)}</h2>`;
+  if (!items.length) {
+    box.innerHTML = head + '<div class="grid">' + (!PRODUCTS.length
+      ? `<div class="zero"><div class="seal"></div>
+          <h4>המוצרים הראשונים עולים ממש עכשיו</h4>
+          <p>אני אור, קבלן גגות. אני קונה מוצרים מעלי-אקספרס ומאמזון ובודק אותם בעצמי. רק מה שעובד מקבל "עבר את המבחן". שווה לחזור בקרוב.</p></div>`
+      : q
+        ? `<div class="emptybox">לא מצאתי מוצר כזה. נסו מילה אחרת, או מספר מהסרטון.</div>`
+        : `<div class="emptybox">עוד אין מוצרים כאן.</div>`) + '</div>';
+    return;
+  }
+  box.innerHTML = head + `<div class="grid">${items.map(cardHtml).join('')}</div>`;
 }
 
 // ===== דף-המוצר =====
 function galleryItems(p){
   const items = [];
-  (p.my_media || []).forEach(m => items.push({ type: m.type, src: mediaUrl(m.path), mine: true }));
+  (p.my_media || []).forEach(m => items.push({ type: m.type, src: mediaUrl(m.path), mine: true, poster: m.type === 'video' ? p.vposter : null, captions: m.type === 'video' ? p.captions : null }));
   extImages(p).forEach(u => items.push({ type: 'image', src: u, mine: false }));
   return items;
 }
 // הקישור לשיתוף מוביל לדף הסטטי של המוצר (p/<id>/) — שם יש כותרת ותמונה לתצוגה המקדימה בוואטסאפ
 const siteBase = () => new URL('.', location.href.split('#')[0]).href;
-const waShare = p => `https://wa.me/?text=${encodeURIComponent(`${p.title}\n${siteBase()}p/${p.id}/?src=wa`)}`;
+// כלי חדש שעוד אין לו דף סטטי (לפני הבנייה הבאה) — קישור רגיל לדף הכלי
+const waShare = p => `https://wa.me/?text=${encodeURIComponent(`${p.title}\n${p.built ? `${siteBase()}p/${p.id}/?src=wa` : `${siteBase()}#p/${p.id}?src=wa`}`)}`;
 function ctaText(p){
-  if (p.cta_text && p.cta_text.trim()) return p.cta_text.trim();
-  return isAmazon(p) ? 'קח את זה באמזון ←' : 'קח את זה באלי-אקספרס ←';
+  if (p.cta_text && p.cta_text.trim()) return p.cta_text.trim().replace(/מעליאקספרס|מאלי-?אקספרס/g, 'מעלי-אקספרס').replace(/באלי-?אקספרס|בעליאקספרס/g, 'בעלי-אקספרס');
+  return isAmazon(p) ? 'קח את זה באמזון ←' : 'קח את זה בעלי-אקספרס ←';
 }
 let current = null;
 function renderProduct(p){
@@ -409,7 +601,7 @@ function renderProduct(p){
     </div>` : p.price_approx ? `
     <div class="buy">
       <div class="row1"><span class="now" dir="ltr">₪${Math.round(p.price_approx)}</span>${wasLine}${saveChip}</div>
-      <div class="sub">מחיר משוער ב${marketName}${fmtDay(p.price_checked_at) ? ' · נבדק ב-' + fmtDay(p.price_checked_at) : ''} · המחיר הסופי והמשלוח באתר המקור · ייתכן מע"מ ביבוא</div>
+      <div class="sub">מחיר משוער ב${marketName}${fmtDay(p.price_checked_at) ? ' · המחיר נכון ל-' + fmtDay(p.price_checked_at) : ''} · המחיר הסופי והמשלוח באתר המקור · ייתכן מע"מ ביבוא</div>
     </div>` : '';
 
   // מבחן השטח (רק נבדק עם ציונים)
@@ -420,10 +612,19 @@ function renderProduct(p){
       ${(p.test_note || p.test_date) ? `<div class="subt">${[p.test_date ? 'נבדק · ' + esc(fmtMonth(p.test_date)) : '', esc(p.test_note || '')].filter(Boolean).join(' · ')}</div>` : ''}
       ${validScores.map(s => `<div class="bar"><span>${esc(s.label)}</span><span class="tr"><span class="fl" style="width:${Math.max(0, Math.min(100, Number(s.value) * 10 || 0))}%"></span></span><span class="num">${esc(s.value)}</span></div>`).join('')}
       ${p.verdict ? `<div class="verdictline">"${esc(p.verdict)}"</div>` : ''}
-      <div class="who"><span class="face"></span>אור · קבלן גגות · בודק כל כלי לפני שהוא נכנס לרשימה</div>
+      <div class="who"><span class="face"></span>אור · קבלן גגות · עבד עם הכלי בשטח</div>
     </div>` : '';
 
-  const candBox = !tested ? `<div class="candbox">עוד לא עבר את מבחן-השטח — הזמנתי, אני בודק, ואעדכן. נראה מבטיח מספיק כדי לשתף.</div>` : '';
+  // חוות-הדעת של אור — גם כשהכלי עוד לא סומן "נבדק" (עד 04.11 היא הוסתרה לגמרי)
+  const voice = (!testCard && (p.verdict || p.test_note)) ? `
+    <div class="voice">
+      <div class="vh">מה אני אומר עליו</div>
+      ${p.verdict ? `<p>"${esc(p.verdict)}"</p>` : ''}
+      ${p.test_note ? `<div class="vn">${esc(p.test_note)}</div>` : ''}
+      <div class="who"><span class="face" aria-hidden="true"></span>אור · קבלן גגות</div>
+    </div>` : '';
+  const candBox = tierOf(p) === 'ordered' ? '<div class="candbox o">הזמנתי — הוא בדרך אליי. כשיגיע אבדוק אותו בעבודה ואעדכן כאן.</div>'
+    : !tested ? `<div class="candbox">${voice ? 'עוד לא סימנתי שהוא "עבר את המבחן". אעדכן כשאסיים לבדוק.' : 'עוד לא בדקתי אותו בשטח. נראה לי שווה בדיקה, אז אני משתף — ואעדכן.'}</div>` : '';
 
   const pros = (p.pros || []).filter(Boolean), cons = (p.cons || []).filter(Boolean);
   const prosCons = (pros.length || cons.length) ? `
@@ -432,18 +633,16 @@ function renderProduct(p){
       <div class="col r"><b>שווה לדעת</b>${cons.map(v => `<div>${esc(v)}</div>`).join('') || '<div>—</div>'}</div>
     </div>` : '';
 
-  const related = PRODUCTS.filter(x => x.id !== p.id && x.category === p.category).slice(0, 4);
+  const related = [...PRODUCTS.filter(x => x.id !== p.id && x.category === p.category), ...PRODUCTS.filter(x => x.id !== p.id && x.category !== p.category && worldOf(x) === worldOf(p))].slice(0, 4);
   const relBlock = related.length ? `
-    <h2 class="sec">עוד כלים באתר</h2>
+    <h2 class="sec">עוד באתר</h2>
     <div class="rel">${related.map(r => {
-      const img = cardImg(r);
-      const tag = r.tier === 'tested' ? '<span class="tg">נבדק ✓</span>' : '<span class="tg c">בבדיקה עכשיו</span>';
-      return `<a class="rc" href="#p/${esc(r.id)}"><div class="im">${tag}${img ? `<img src="${esc(img)}" alt="${esc(r.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : 'אין תמונה'}</div><div class="b"><div class="t">${esc(r.title)}</div>${r.price_approx && !isAmazon(r) ? `<div class="p" dir="ltr">₪${Math.round(r.price_approx)}</div>` : ''}</div></a>`;
+      return `<a class="rc" href="#p/${esc(r.id)}"><div class="im">${tierTag(r)}${r.n ? `<span class="no">#${r.n}</span>` : ''}${cardImgHtml(r, r.title)}</div><div class="b"><div class="t">${esc(r.title)}</div>${r.price_approx && !isAmazon(r) ? `<div class="p" dir="ltr">₪${Math.round(r.price_approx)}</div>` : isAmazon(r) ? '<div class="p amzp">המחיר באמזון</div>' : ''}</div></a>`;
     }).join('')}</div>` : '';
 
-  const thumbs = items.length > 1 ? `<div class="thumbs" id="thumbs">${items.map((it, i) => `<button type="button" class="th${it.type === 'video' ? ' vid' : ''}${i === 0 ? ' on' : ''}" data-i="${i}" aria-label="תמונה ${i + 1}">${it.type === 'image' ? `<img src="${esc(it.src)}" alt="" referrerpolicy="no-referrer">` : ''}</button>`).join('')}</div>` : '';
+  const thumbs = items.length > 1 ? `<div class="thumbs" id="thumbs">${items.map((it, i) => `<button type="button" class="th${it.type === 'video' ? ' vid' : ''}${i === 0 ? ' on' : ''}" data-i="${i}" aria-label="תמונה ${i + 1}">${it.type === 'image' ? `<img src="${esc(thumbUrl(it.src))}" alt="" referrerpolicy="no-referrer">` : it.poster ? `<img src="${esc(it.poster)}" alt="">` : ''}</button>`).join('')}</div>` : '';
 
-  const ctaHtml = `<div class="cta"><button type="button" id="cta-btn">${esc(ctaText(p))}</button><div class="sub">${isAmazon(p) ? 'נפתח באמזון · קישור-שותפים: כשותף של אמזון אני מרוויח מרכישות מזכות' : 'נפתח באתר המקור · קישור-שותפים, אני מקבל עמלה קטנה'}</div></div>`;
+  const ctaHtml = `<div class="cta">${safeUrl(p.affiliate_url) ? `<a class="ctabtn" id="cta-btn" href="${esc(safeUrl(p.affiliate_url))}" target="_blank" rel="sponsored noopener">${esc(ctaText(p))}</a>` : ''}<div class="sub">${isAmazon(p) ? 'נפתח באמזון · קישור-שותפים: כשותף של אמזון אני מרוויח מרכישות מזכות' : 'נפתח בעלי-אקספרס · קישור-שותפים, אני מקבל עמלה קטנה'}</div></div>`;
   el('app').innerHTML = `
     <main class="phone">
       ${brandHeader(true)}
@@ -451,11 +650,12 @@ function renderProduct(p){
         <div class="pmedia">
           <div class="hero">
             <div class="shot">
-              <span class="badge${tested ? '' : ' c'}">${tested ? 'נבדק בשטח ✓' : 'בבדיקה עכשיו'}</span>
+              ${tierTag(p, 'badge')}
               <div class="main" id="hero-main"></div>
-              <span class="mine" id="hero-credit" style="display:none">צולם על-ידי · אור</span>
+              <span class="mine" id="hero-credit" style="display:none">צילום: אור</span>
             </div>
             ${thumbs}
+            ${p.n ? `<div class="pno">כלי #${p.n}</div>` : ''}
             <h1>${esc(p.title)}</h1>
             ${p.punchline ? `<div class="punch">${esc(p.punchline)}</div>` : ''}
           </div>
@@ -463,9 +663,10 @@ function renderProduct(p){
         <div class="pinfo">
           ${buyCard}
           ${testCard}
+          ${voice}
           ${candBox}
           ${prosCons}
-          <a class="share" id="share-wa" href="${esc(waShare(p))}" target="_blank" rel="noopener">שלח לחבר בוואטסאפ</a>
+          <a class="share" id="share-wa" href="${esc(waShare(p))}" target="_blank" rel="noopener">שלחו לחבר בוואטסאפ</a>
           ${ctaHtml}
         </div>
       </div>
@@ -474,31 +675,32 @@ function renderProduct(p){
       <footer class="foot"><nav aria-label="מידע על האתר"><a href="disclosure.html">גילוי נאות</a> · <a href="privacy.html">פרטיות</a> · <a href="accessibility.html">נגישות</a></nav></footer>
     </main>`;
 
-  el('go-home').addEventListener('click', () => { location.hash = ''; });
+  el('go-home').addEventListener('click', () => { const w = WORLDS.find(x => x.k === homeWorld); location.hash = w ? w.slug : ''; });
   setHero(items, 0);
   if (items.length > 1) el('thumbs').querySelectorAll('.th').forEach(b => b.addEventListener('click', () => {
     el('thumbs').querySelectorAll('.th').forEach(x => x.classList.toggle('on', x === b));
     setHero(items, Number(b.dataset.i));
   }));
   wireCta(p);   // S18
+  const cta = document.querySelector('.cta');
+  if (cta) document.documentElement.style.setProperty('--ctah', `${Math.ceil(cta.getBoundingClientRect().height) + 12}px`);
 }
 function setHero(items, idx){
   const main = el('hero-main'), credit = el('hero-credit');
   if (!items.length) { main.innerHTML = `<div class="pht">הצילומים של אור יופיעו כאן</div>`; credit.style.display = 'none'; return; }
   const it = items[idx];
   main.innerHTML = it.type === 'video'
-    ? `<video src="${esc(it.src)}" controls playsinline preload="metadata"></video>`
-    : `<img src="${esc(it.src)}" alt="${esc(current ? current.title : '')}" referrerpolicy="no-referrer">`;
+    ? `<video src="${esc(it.src)}" controls playsinline preload="metadata"${it.poster ? ` poster="${esc(it.poster)}"` : ''}>${it.captions ? `<track kind="captions" srclang="he" label="עברית" src="${esc(it.captions)}">` : ''}</video>`
+    : `<img src="${esc(heroUrl(it.src))}" alt="${esc(current ? current.title : '')}" referrerpolicy="no-referrer">`;
   credit.style.display = (it.mine && it.type === 'image') ? '' : 'none';
 }
 function wireCta(p){
   // חשוב: מחובר בתוך renderProduct — הכפתור נוצר מחדש בכל רנדור של דף-מוצר.
-  el('cta-btn').addEventListener('click', () => {
-    const url = safeUrl(p.affiliate_url); if (!url) return;
-    // בלי await — הספירה לא מעכבת את פתיחת הקישור; keepalive שולח גם אם הדף מתחלף
+  const btn = el('cta-btn'); if (!btn) return;
+  // הקישור נפתח בעצמו (הוא <a> אמיתי); כאן רק סופרים — keepalive שולח גם אם הדף מתחלף
+  btn.addEventListener('click', () => {
     api('rpc/register_click', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ pid: p.id, src: clickSrc }) }).catch(() => {});
-    window.open(url, '_blank', 'noopener');
   });
 }
 

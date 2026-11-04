@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#221E19">
@@ -69,8 +70,9 @@
   .prow .nm{font-weight:800;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .prow .tags{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap;align-items:center}
   .tag{font-size:10px;font-weight:900;padding:2px 8px;border-radius:6px;white-space:nowrap}
-  .tag.tested{background:var(--seal);color:#fff}
-  .tag.candidate{background:var(--hazard);color:var(--coal)}
+  .tag.tested{background:#1F9D55;color:#fff}
+  .tag.candidate{background:#E07B12;color:#fff}
+  .tag.ordered{background:#6E665C;color:#fff}
   .tag.draft{background:transparent;border:1px solid var(--hazard);color:#8a6a1f}
   .tag.pub{background:var(--jade-wash);color:var(--jade)}
   .prow .clicks{color:var(--muted);font-size:11px;font-weight:700;margin-inline-start:auto;white-space:nowrap}
@@ -233,7 +235,15 @@ let listFilter = 'all', listSort = 'new';
 async function loadProducts(){
   const { data, error } = await sb.from('products').select('*').order('updated_at', { ascending: false });
   if (error) return toast('טעינה נכשלה — בדוק אינטרנט.');
-  PRODUCTS = data; renderList();
+  PRODUCTS = data;
+  try {
+    const s = await (await fetch(`${SITE}products.json`, { cache: 'no-store' })).json();
+    const nums = s.numbers || {};
+    let next = Math.max(s.next_n || 0, Math.max(0, ...Object.values(nums)) + 1);
+    PRODUCTS.forEach(p => { if (nums[p.id]) p._n = nums[p.id]; });
+    PRODUCTS.filter(p => p.status === 'published' && !p._n).sort((a, b) => String(a.created_at).localeCompare(String(b.created_at))).forEach(p => { p._n = next++; });
+  } catch {}
+  renderList();
 }
 // ייבוא מרובה: מדביקים רשימת-מוצרים (JSON) → כל אחד נכנס כטיוטה. רץ בדפדפן המחובר, בלי טרמינל.
 async function bulkImport(text){
@@ -270,12 +280,12 @@ function renderList(){
   const chip = (k, t) => `<button type="button" class="lchip${listFilter === k ? ' on' : ''}" data-f="${k}">${t}</button>`;
   const rowsHtml = items.length ? items.map(p => {
     const img = rowImg(p);
-    const tierTag = p.tier === 'tested' ? '<span class="tag tested">נבדק ✓</span>' : '<span class="tag candidate">בבדיקה</span>';
+    const tierTag = p.tier === 'tested' ? '<span class="tag tested">עבר את המבחן ✓</span>' : p.tier === 'ordered' ? '<span class="tag ordered">בדרך</span>' : '<span class="tag candidate">בבדיקה</span>';
     const statusTag = p.status === 'published' ? '<span class="tag pub">פורסם</span>' : '<span class="tag draft">טיוטה</span>';
     return `<button type="button" class="prow" data-id="${esc(p.id)}">
       <div class="pth">${img ? `<img src="${esc(img)}" alt="">` : 'אין<br>תמונה'}</div>
       <div class="pm">
-        <div class="nm">${esc(p.title) || '(בלי שם)'}</div>
+        <div class="nm">${p._n ? `<b dir="ltr">#${p._n}</b> · ` : ''}${esc(p.title) || '(בלי שם)'}</div>
         <div class="tags">${tierTag}${statusTag}<span class="clicks">${p.clicks || 0} קליקים</span></div>
       </div>
     </button>`;
@@ -301,9 +311,15 @@ function renderList(){
 
 // ===== זרימת "זרוק לינק" =====
 const CATEGORIES = ['כלים חשמליים','כלי-יד','מדידה ולייזר','אחסון וסדר','בטיחות'];
+// כל הקטגוריות שבשימוש (גם "חיתוך פח" וכו' שנוספו מחוץ לרשימה) — כדי שעריכה לא תחליף קטגוריה בשקט
+// עולמות + מצב "בדרך" — רק אחרי שהפקודה setup/migration-04 הודבקה במסד (אחרת השמירה תיכשל)
+const HAS_WORLD = () => PRODUCTS.length > 0 && 'world' in PRODUCTS[0];
+const WORLDS = [['pach', 'פחחות וגגות'], ['work', 'כלי עבודה'], ['home', 'לבית']];
+const guessWorld = p => (['חיתוך פח', 'תפרים וסימור', 'מדידה וסימון', 'כלי פחחות'].includes(p.category) || /פח|גג/.test(p.title || '')) ? 'pach' : 'work';
+const allCats = p => [...new Set([...CATEGORIES, ...PRODUCTS.map(x => x.category), p && p.category].filter(Boolean))];
 let draft = null;
 function emptyProduct(){ return { title:'', marketplace:'ali', source_url:'', affiliate_url:'',
-  price_approx:null, price_israel:null, currency:'ILS', category:CATEGORIES[0], tier:'tested',
+  price_approx:null, price_israel:null, currency:'ILS', category:CATEGORIES[0], tier:'candidate',
   punchline:'', verdict:'', test_note:'', test_date:null,
   scores:[{label:'כוח',value:null},{label:'סוללה',value:null},{label:'גימור ואחיזה',value:null},{label:'שווה-למחיר',value:null}],
   pros:[], cons:[], external_images:[], my_media:[], video_url:null, cta_text:'', status:'draft' }; }
@@ -415,12 +431,16 @@ function renderEdit(banner){
     </div>
     <div class="frm">
       <div class="lbl">קטגוריה</div>
-      <div class="chips" id="f-cats">${CATEGORIES.map(c => `<button type="button" class="chip${c === p.category ? ' on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+      <div class="chips" id="f-cats">${allCats(p).map(c => `<button type="button" class="chip${c === p.category ? ' on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
 
-      <div class="lbl">רמה</div>
+      ${HAS_WORLD() ? `<div class="lbl">עולם</div>
+      <div class="chips" id="f-world">${WORLDS.map(([k, t]) => `<button type="button" class="chip${(p.world || guessWorld(p)) === k ? ' on' : ''}" data-world="${k}">${t}</button>`).join('')}</div>` : ''}
+
+      <div class="lbl">מצב (המדבקה על התמונה)</div>
       <div class="tier" id="f-tier">
-        <button type="button" class="opt${p.tier === 'tested' ? ' on' : ''}" data-tier="tested">נבדק על-ידי אור<small>הזמנתי, בדקתי, עובד אצלי</small></button>
-        <button type="button" class="opt${p.tier === 'candidate' ? ' on' : ''}" data-tier="candidate">מועמד לבדיקה<small>נראה מבטיח, הזמנתי</small></button>
+        ${HAS_WORLD() ? `<button type="button" class="opt${p.tier === 'ordered' ? ' on' : ''}" data-tier="ordered">בדרך<small>הזמנתי, עוד לא הגיע</small></button>` : ''}
+        <button type="button" class="opt${p.tier === 'candidate' ? ' on' : ''}" data-tier="candidate">בבדיקה עכשיו<small>הגיע, אני עובד איתו</small></button>
+        <button type="button" class="opt${p.tier === 'tested' ? ' on' : ''}" data-tier="tested">עבר את המבחן<small>בדקתי, עובד אצלי</small></button>
       </div>
 
       <div class="lbl">משפט-מחץ (יופיע מתחת לשם המוצר)</div>
@@ -484,6 +504,9 @@ function renderEdit(banner){
   el('f-cats').querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
     el('f-cats').querySelectorAll('.chip').forEach(x => x.classList.remove('on')); b.classList.add('on');
   }));
+  if (el('f-world')) el('f-world').querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    el('f-world').querySelectorAll('.chip').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  }));
   el('f-tier').querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
     el('f-tier').querySelectorAll('.opt').forEach(x => x.classList.remove('on')); b.classList.add('on');
   }));
@@ -501,6 +524,7 @@ let saving = false;
 function collectForm(){
   const catBtn = document.querySelector('#f-cats .chip.on');
   const tierBtn = document.querySelector('#f-tier .opt.on');
+  const worldBtn = document.querySelector('#f-world .chip.on');
   const scores = [];
   document.querySelectorAll('#f-scores .row').forEach(row => {
     const label = row.querySelector('.slabel').value.trim();
@@ -516,7 +540,7 @@ function collectForm(){
     price_approx: numOrNull(el('f-price').value),
     price_israel: numOrNull(el('f-priceil').value),
     currency: draft.currency || 'ILS',
-    category: catBtn ? catBtn.dataset.cat : CATEGORIES[0],
+    category: catBtn ? catBtn.dataset.cat : (draft.category || CATEGORIES[0]),
     tier: tierBtn ? tierBtn.dataset.tier : 'tested',
     punchline: el('f-punch').value.trim(),
     verdict: el('f-verdict').value.trim(),
@@ -529,6 +553,7 @@ function collectForm(){
     my_media: draft.my_media.filter(m => m.path),   // בלי פריטים שעדיין בהעלאה
     video_url: draft.video_url,
     cta_text: el('f-cta').value.trim(),
+    ...(HAS_WORLD() ? { world: worldBtn ? worldBtn.dataset.world : (draft.world || guessWorld(draft)) } : {}),
   };
 }
 async function save(publish){
@@ -538,8 +563,8 @@ async function save(publish){
   if (publish && !p.title.trim()) return toast('חסר שם מוצר.');
   if (publish && !p.affiliate_url.trim()) return toast('חסר קישור.');
   if (publish && !isValidUrl(p.affiliate_url)) return toast('הקישור לא תקין — צריך להתחיל ב-https://');
-  if (publish && p.tier === 'tested' && (!p.verdict.trim() || !p.my_media.some(m => m.type === 'image')))
-    return toast("כדי לפרסם 'נבדק על-ידי אור' צריך: חוות-דעת + לפחות צילום אחד שלך.");
+  if (publish && p.tier === 'tested' && (!p.verdict.trim() || !p.my_media.some(m => m.type === 'image' || m.type === 'video')))
+    return toast("כדי לפרסם 'עבר את המבחן' צריך: חוות-דעת + לפחות צילום או סרטון שלך.");
   saving = true;
   document.querySelectorAll('.save button').forEach(b => b.disabled = true);
   p.status = publish ? 'published' : 'draft';
@@ -607,16 +632,22 @@ function maybeOfferRestore(){
 // את מבחן-השטח וההשוואה, שהקליק יימדד (?src=), ושתצוגת-הלינק בוואטסאפ תציג את המותג.
 const SITE = 'https://orperias-coder.github.io/sini-aval-tov/';
 const DISCLOSURE = 'שקיפות: קישור-שותפים — קנייה דרכו מזכה אותי בעמלה קטנה, בלי תוספת מחיר לכם.';
-const productLink = (p, src) => `${SITE}#p/${p.id}?src=${src}`;
+// הקישור לשיתוף: דף-השיתוף של הכלי (מציג תמונה ושם בוואטסאפ) — אם כבר נבנה; אחרת דף הכלי באתר
+const builtPages = new Set();
+const productLink = (p, src) => builtPages.has(p.id) ? `${SITE}p/${p.id}/?src=${src}` : `${SITE}#p/${p.id}?src=${src}`;
+// מוצרי אמזון: לפי תנאי Amazon Associates אסור לכתוב מחיר שלא בא מהמערכת שלהם
+const isAmz = p => String(p.marketplace || '').startsWith('amazon');
 function waMessage(p){
-  const lines = ['מצאתי משהו ששווה שתדעו עליו:'];
+  // חוק התקשורת (ספאם): הודעה עם קישור-שותפים פותחת במילה "פרסומת" ובשם השולח
+  const lines = ['פרסומת | סיני אבל טוב — אור', 'מצאתי משהו ששווה שתדעו עליו:'];
   let l = `*${p.title}*`;
-  if (p.price_approx) l += ` — ב-${Math.round(p.price_approx)} ש״ח`;
+  if (p.price_approx && !isAmz(p)) l += ` — ב-${Math.round(p.price_approx)} ש״ח`;
   if (p.price_israel) l += ` (בחנות בארץ: ₪${Math.round(p.price_israel)}+)`;
   lines.push(l);
   if (p.punchline) lines.push(p.punchline);
   lines.push(p.tier === 'tested'
     ? (p.verdict ? `בדקתי בעצמי: ${p.verdict}` : 'בדקתי בעצמי.')
+    : p.tier === 'ordered' ? 'הזמנתי, הוא בדרך אליי — אעדכן כשאבדוק.'
     : 'עוד בבדיקה אצלי — נראה שווה, רציתי שתדעו שזה קיים.');
   lines.push('סיני אבל טוב ✓', productLink(p, 'wa'), DISCLOSURE);
   return lines.join('\n');
@@ -650,11 +681,11 @@ async function buildShareImage(p){
   x.fillStyle = '#221E19'; x.fillRect(0, IMG_H, W, H - IMG_H);
   const tested = p.tier === 'tested';
   x.save(); x.translate(W - 40, 64); x.rotate(-0.05);
-  x.fillStyle = tested ? '#C22F20' : '#F2B32C';
-  rr(x, -310, -36, 310, 72, 14); x.fill();
-  x.fillStyle = tested ? '#fff' : '#221E19';
+  x.fillStyle = tested ? '#1F9D55' : p.tier === 'ordered' ? '#6E665C' : '#E07B12';
+  rr(x, -330, -36, 330, 72, 14); x.fill();
+  x.fillStyle = '#fff';
   x.font = '900 38px Heebo, Arial';
-  x.fillText(tested ? 'נבדק בשטח ✓' : 'בבדיקה עכשיו', -28, 13); x.restore();
+  x.fillText(tested ? 'עבר את המבחן ✓' : p.tier === 'ordered' ? 'הוזמן — בדרך' : 'בבדיקה עכשיו', -28, 13); x.restore();
   x.save(); x.translate(96, IMG_H + 92); x.rotate(-0.09);
   x.fillStyle = '#C22F20'; rr(x, -64, -64, 128, 128, 16); x.fill();
   x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = '900 32px Heebo, Arial';
@@ -662,7 +693,7 @@ async function buildShareImage(p){
   x.restore(); x.textAlign = 'right';
   x.fillStyle = '#fff'; x.font = '900 54px Heebo, Arial';
   wrapText(x, p.title, W - 56, IMG_H + 100, W - 260, 64);
-  if (p.price_approx) {
+  if (p.price_approx && !isAmz(p)) {
     x.fillStyle = '#F2B32C'; x.font = '900 84px Heebo, Arial';
     x.fillText(`₪${Math.round(p.price_approx)}`, W - 56, H - 60);
     if (p.price_israel) {
@@ -684,16 +715,22 @@ async function shareImage(p){
     toast('התמונה ירדה להורדות — שתף אותה מהגלריה.'); }
 }
 function fbPost(p){
-  const rows = [`${p.title}${p.punchline ? ' — ' + p.punchline : ''}`, ''];
+  const rows = ['פרסומת · ' + `${p.title}${p.punchline ? ' — ' + p.punchline : ''}`, ''];
   if (p.verdict) rows.push(p.verdict, '');
   if (p.pros.length) rows.push('מה טוב:', ...p.pros.map(v => '- ' + v));
   if (p.cons.length) rows.push('שווה לדעת:', ...p.cons.map(v => '- ' + v));
   rows.push('');
-  if (p.price_approx) rows.push(`מחיר משוער: ₪${Math.round(p.price_approx)}${p.price_israel ? ` (בחנות בארץ ₪${Math.round(p.price_israel)}+)` : ''}`);
+  if (p.price_approx && !isAmz(p)) rows.push(`מחיר משוער: ₪${Math.round(p.price_approx)}${p.price_israel ? ` (בחנות בארץ ₪${Math.round(p.price_israel)}+)` : ''}`);
   rows.push(productLink(p, 'fb'), '', 'שקיפות: זה קישור-שותפים שלי — אם קונים דרכו אני מקבל עמלה קטנה, לכם זה לא עולה כלום.');
   return rows.join('\n');
 }
 function wireRun(p){
+  // בודק אם דף-השיתוף של הכלי כבר באוויר (אחרי deploy), ואז מעדכן את הקישור בטקסטים
+  if (!builtPages.has(p.id)) fetch(`${SITE}p/${p.id}/`, { method: 'HEAD', cache: 'no-store' })
+    .then(r => { if (!r.ok) return; builtPages.add(p.id);
+      // רק אם עדיין מוצג אותו מוצר (המשתמש לא עבר למוצר אחר בינתיים)
+      if (el('wa-prev') && el('wa-prev').dataset.pid === String(p.id)) { el('wa-prev').textContent = waMessage(p); el('fb-prev').textContent = fbPost(p); } }).catch(() => {});
+  if (el('wa-prev')) el('wa-prev').dataset.pid = String(p.id);
   el('wa-prev').textContent = waMessage(p);
   el('fb-prev').textContent = fbPost(p);
   el('wa-share').addEventListener('click', () => window.open('https://wa.me/?text=' + encodeURIComponent(waMessage(p)), '_blank'));
