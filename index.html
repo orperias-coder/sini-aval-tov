@@ -149,6 +149,8 @@
   .pno + h1{margin-top:2px}
   .rc .im .prem{position:absolute;bottom:7px;right:7px;z-index:1;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:6px}
   .rc .im img.ext{object-fit:contain;background:#fff;padding:8px}
+  .rc .b .p .pd{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:1px}
+  .buy .now .approx{font-size:.5em;font-weight:800;color:var(--muted)}
   .rc .b .p.amzp{color:var(--muted);font-size:12.5px;font-weight:800}
   /* חוות-הדעת של אור */
   .voice{background:var(--coal);color:#fff;border-radius:16px;margin:14px;padding:14px 16px}
@@ -345,6 +347,8 @@ const isAmazon = p => String(p.marketplace || '').startsWith('amazon');
 // המשפט שתוכנית-השותפים של אמזון מחייבת בכל אתר עם קישורים שלה — הנוסח באנגלית הוא המחייב.
 const AMZ_LINE = '<span class="amz">As an Amazon Associate I earn from qualifying purchases.</span><span class="amz">Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</span>כשותף של אמזון אני מרוויח מרכישות מזכות.';
 const fmtDay = d => { const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[3]}.${+m[2]}.${m[1]}` : ''; };
+// מחיר בכרטיס: תמיד מסומן כמשוער, עם תאריך הבדיקה — המחיר בעלי-אקספרס משתנה כל הזמן
+const aliPrice = p => `<div class="p">בערך <span dir="ltr">₪${Math.round(p.price_approx)}</span> ${fmtDay(p.price_checked_at) ? '<small class="pd">נכון ל-' + fmtDay(p.price_checked_at) + '</small>' : ''}</div>`;
 const mediaUrl = path => `${API}/storage/v1/object/public/media/${encodeURI(path)}`;
 // רק כתובות אינטרנט רגילות נכנסות לדף (חוסם javascript: ו-data: בתמונות ובקישורי-קנייה)
 const safeUrl = u => /^https?:\/\//i.test(String(u || '')) ? String(u) : null;
@@ -524,7 +528,7 @@ const cardHtml = p => `<a class="rc" href="#p/${esc(p.id)}">
       <div class="b">
         <div class="t">${esc(p.title)}</div>
         ${p.punchline ? `<div class="pun">${esc(p.punchline)}</div>` : ''}
-        ${p.price_approx && !isAmazon(p) ? `<div class="p" dir="ltr">₪${Math.round(p.price_approx)}</div>` : isAmazon(p) ? '<div class="p amzp">המחיר באמזון</div>' : ''}
+        ${p.price_approx && !isAmazon(p) ? aliPrice(p) : isAmazon(p) ? '<div class="p amzp">המחיר באמזון</div>' : ''}
       </div>
     </a>`;
 function renderGrid(){
@@ -600,8 +604,8 @@ function renderProduct(p){
       <div class="sub">המחיר, המשלוח לישראל והמסים מוצגים בקופת אמזון</div>
     </div>` : p.price_approx ? `
     <div class="buy">
-      <div class="row1"><span class="now" dir="ltr">₪${Math.round(p.price_approx)}</span>${wasLine}${saveChip}</div>
-      <div class="sub">מחיר משוער ב${marketName}${fmtDay(p.price_checked_at) ? ' · המחיר נכון ל-' + fmtDay(p.price_checked_at) : ''} · המחיר הסופי והמשלוח באתר המקור · ייתכן מע"מ ביבוא</div>
+      <div class="row1"><span class="now"><small class="approx">בערך</small> <span dir="ltr">₪${Math.round(p.price_approx)}</span></span>${wasLine}${saveChip}</div>
+      <div class="sub">מחיר משוער ב${marketName}${fmtDay(p.price_checked_at) ? ' · נכון ל-' + fmtDay(p.price_checked_at) : ''} · המחיר משתנה · המחיר הסופי והמשלוח באתר המקור · ייתכן מע"מ ביבוא</div>
     </div>` : '';
 
   // מבחן השטח (רק נבדק עם ציונים)
@@ -637,7 +641,7 @@ function renderProduct(p){
   const relBlock = related.length ? `
     <h2 class="sec">עוד באתר</h2>
     <div class="rel">${related.map(r => {
-      return `<a class="rc" href="#p/${esc(r.id)}"><div class="im">${tierTag(r)}${r.n ? `<span class="no">#${r.n}</span>` : ''}${cardImgHtml(r, r.title)}</div><div class="b"><div class="t">${esc(r.title)}</div>${r.price_approx && !isAmazon(r) ? `<div class="p" dir="ltr">₪${Math.round(r.price_approx)}</div>` : isAmazon(r) ? '<div class="p amzp">המחיר באמזון</div>' : ''}</div></a>`;
+      return `<a class="rc" href="#p/${esc(r.id)}"><div class="im">${tierTag(r)}${r.n ? `<span class="no">#${r.n}</span>` : ''}${cardImgHtml(r, r.title)}</div><div class="b"><div class="t">${esc(r.title)}</div>${r.price_approx && !isAmazon(r) ? aliPrice(r) : isAmazon(r) ? '<div class="p amzp">המחיר באמזון</div>' : ''}</div></a>`;
     }).join('')}</div>` : '';
 
   const thumbs = items.length > 1 ? `<div class="thumbs" id="thumbs">${items.map((it, i) => `<button type="button" class="th${it.type === 'video' ? ' vid' : ''}${i === 0 ? ' on' : ''}" data-i="${i}" aria-label="תמונה ${i + 1}">${it.type === 'image' ? `<img src="${esc(thumbUrl(it.src))}" alt="" referrerpolicy="no-referrer">` : it.poster ? `<img src="${esc(it.poster)}" alt="">` : ''}</button>`).join('')}</div>` : '';
