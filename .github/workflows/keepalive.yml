@@ -1,0 +1,35 @@
+# שומר-ער + בדיקת בריאות לאתר.
+# 1. פונה למסד פעמיים בשבוע, כדי ש-Supabase לא ישהה את הפרויקט (הם משהים פרויקט חינמי אחרי שבוע בלי פעילות).
+# 2. בודק שכל סרטון ותמונה של מוצר מפורסם באמת נטענים.
+# אם משהו נכשל, הריצה נכשלת ו-GitHub שולח מייל: "קבלה" על כל בדיקה, ואזעקה כשמשהו לא הגיע.
+name: keepalive
+
+on:
+  schedule:
+    - cron: '17 6 * * 1,4'   # שני וחמישי, 08:17/09:17 שעון ישראל
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      URL: https://acsynyyhwkqafxvkxhfa.supabase.co
+      KEY: sb_publishable_9bxWXo9ZonIy3Kx38xF_9w_VZ3L3jHe
+    steps:
+      - name: Ping database
+        run: |
+          code=$(curl -s -o rows.json -w '%{http_code}' -m 30 \
+            -H "apikey: $KEY" \
+            "$URL/rest/v1/products?select=id,title,tier,my_media&status=eq.published")
+          echo "HTTP $code"
+          test "$code" = 200 || { echo "::error::המסד לא עונה (HTTP $code). כנראה מושהה: supabase.com ← sini-aval-tov ← Restore"; exit 1; }
+          echo "מוצרים מפורסמים: $(jq length rows.json)"
+      - name: Check every product media file loads
+        run: |
+          bad=0
+          for p in $(jq -r '.[] | .my_media[]? | .path' rows.json | sort -u); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 30 -r 0-0 "$URL/storage/v1/object/public/media/$p")
+            if [ "$code" != 200 ] && [ "$code" != 206 ]; then echo "::error::קובץ לא נטען ($code): $p"; bad=1; fi
+          done
+          exit $bad
